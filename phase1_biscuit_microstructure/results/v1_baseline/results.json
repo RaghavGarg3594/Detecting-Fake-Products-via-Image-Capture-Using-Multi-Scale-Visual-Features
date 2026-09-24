@@ -1,0 +1,76 @@
+{
+  "model": "resnet50",
+  "num_classes": 6,
+  "class_names": [
+    "biscuit_fresh",
+    "biscuit_mid",
+    "biscuit_old",
+    "cookie_fresh",
+    "cookie_mid",
+    "cookie_old"
+  ],
+  "zoom_level": "10x",
+  "data_source": "Raghav only (Shashwat 30x pending)",
+  "note": "NO BREAD DATA EXISTS \u2014 only cookie and biscuit were photographed",
+  "test_accuracy": 0.6194690265486725,
+  "test_precision": 0.6639220212902398,
+  "test_recall": 0.6194690265486725,
+  "test_f1": 0.5882765138849485,
+  "epochs_trained": 25,
+  "best_val_accuracy": 0.6194690265486725,
+  "train_size": 525,
+  "val_size": 113,
+  "test_size": 113,
+  "classification_report": {
+    "biscuit_fresh": {
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1-score": 0.2222222222222222,
+      "support": 8.0
+    },
+    "biscuit_mid": {
+      "precision": 0.6,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.7058823529411765,
+      "support": 21.0
+    },
+    "biscuit_old": {
+      "precision": 0.8,
+      "recall": 0.75,
+      "f1-score": 0.7741935483870968,
+      "support": 16.0
+    },
+    "cookie_fresh": {
+      "precision": 1.0,
+      "recall": 0.46153846153846156,
+      "f1-score": 0.631578947368421,
+      "support": 13.0
+    },
+    "cookie_mid": {
+      "precision": 0.4666666666666667,
+      "recall": 0.28,
+      "f1-score": 0.35,
+      "support": 25.0
+    },
+    "cookie_old": {
+      "precision": 0.5652173913043478,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.6842105263157895,
+      "support": 30.0
+    },
+    "accuracy": 0.6194690265486725,
+    "macro avg": {
+      "precision": 0.7386473429951691,
+      "recall": 0.5567246642246643,
+      "f1-score": 0.561347932872451,
+      "support": 113.0
+    },
+    "weighted avg": {
+      "precision": 0.6639220212902398,
+      "recall": 0.6194690265486725,
+      "f1-score": 0.5882765138849485,
+      "support": 113.0
+    }
+  },
+  "timestamp": "2026-09-24T21:37:10.995626"
+}
