@@ -1,0 +1,116 @@
+{
+  "models": [
+    "convnext_tiny_224",
+    "convnext_tiny_384",
+    "efficientnet_b3_300"
+  ],
+  "weights": [
+    0.34009360374414976,
+    0.3369734789391575,
+    0.32293291731669266
+  ],
+  "best_type": "val_weighted",
+  "equal_weighted": {
+    "accuracy": 0.919093851132686,
+    "f1": 0.9185930896108023
+  },
+  "val_weighted": {
+    "accuracy": 0.919093851132686,
+    "f1": 0.9185930896108023
+  },
+  "test_metrics": {
+    "accuracy": 0.919093851132686,
+    "precision": 0.920648052478742,
+    "recall": 0.919093851132686,
+    "f1": 0.9185930896108023,
+    "per_class": {
+      "new": {
+        "precision": 0.864406779661017,
+        "recall": 0.7846153846153846,
+        "f1-score": 0.8225806451612904,
+        "support": 65.0
+      },
+      "mid": {
+        "precision": 0.8450704225352113,
+        "recall": 0.967741935483871,
+        "f1-score": 0.9022556390977443,
+        "support": 62.0
+      },
+      "old": {
+        "precision": 0.9664804469273743,
+        "recall": 0.9505494505494505,
+        "f1-score": 0.9584487534626038,
+        "support": 182.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        51,
+        9,
+        5
+      ],
+      [
+        1,
+        60,
+        1
+      ],
+      [
+        7,
+        2,
+        173
+      ]
+    ],
+    "per_day": {
+      "day_1": {
+        "accuracy": 0.8928571428571429,
+        "count": 56,
+        "expected_class": "new"
+      },
+      "day_2": {
+        "accuracy": 0.1111111111111111,
+        "count": 9,
+        "expected_class": "new"
+      },
+      "day_3": {
+        "accuracy": 0.96,
+        "count": 50,
+        "expected_class": "mid"
+      },
+      "day_4": {
+        "accuracy": 1.0,
+        "count": 12,
+        "expected_class": "mid"
+      },
+      "day_5": {
+        "accuracy": 0.949685534591195,
+        "count": 159,
+        "expected_class": "old"
+      },
+      "day_6": {
+        "accuracy": 0.9090909090909091,
+        "count": 11,
+        "expected_class": "old"
+      },
+      "day_7": {
+        "accuracy": 1.0,
+        "count": 12,
+        "expected_class": "old"
+      }
+    },
+    "boundary_analysis": {
+      "new/mid boundary": {
+        "day2_predicted_as_mid": 0.6666666666666666,
+        "day3_predicted_as_new": 0.02,
+        "day2_accuracy": 0.1111111111111111,
+        "day3_accuracy": 0.96
+      },
+      "mid/old boundary": {
+        "day4_predicted_as_old": 0.0,
+        "day5_predicted_as_mid": 0.006289308176100629,
+        "day4_accuracy": 1.0,
+        "day5_accuracy": 0.949685534591195
+      }
+    }
+  },
+  "timestamp": "2026-10-14T10:27:13.800414"
+}
