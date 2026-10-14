@@ -1,0 +1,8 @@
+filename,zoom,lighting,true_class,pred_class,confidence,correct
+random 10x light new.jpg,10x,light,new,new,0.9371,True
+random 10x light old.jpg,10x,light,old,old,0.8287,True
+random 10x old.jpg,10x,standard,old,old,0.7837,True
+random 10x photo new.jpg,10x,standard,new,new,0.8672,True
+random 6x photo new.jpg,6x,standard,new,new,0.9694,True
+random 10x dark mid.jpg,10x,dark,mid,new,0.962,False
+random 6x mid.jpeg,6x,standard,mid,new,0.5701,False
