@@ -1,0 +1,210 @@
+{
+  "experiment": "convnext_tiny_384",
+  "model": "convnext_tiny",
+  "image_size": 384,
+  "best_epoch": 27,
+  "total_epochs": 35,
+  "val_metrics": {
+    "accuracy": 0.927038626609442,
+    "precision": 0.9323324117887826,
+    "recall": 0.927038626609442,
+    "f1": 0.9280233138263049,
+    "per_class": {
+      "new": {
+        "precision": 0.8936170212765957,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.875,
+        "support": 98.0
+      },
+      "mid": {
+        "precision": 0.8181818181818182,
+        "recall": 0.967741935483871,
+        "f1-score": 0.8866995073891626,
+        "support": 93.0
+      },
+      "old": {
+        "precision": 0.9847328244274809,
+        "recall": 0.9381818181818182,
+        "f1-score": 0.9608938547486033,
+        "support": 275.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        84,
+        10,
+        4
+      ],
+      [
+        3,
+        90,
+        0
+      ],
+      [
+        7,
+        10,
+        258
+      ]
+    ],
+    "per_day": {
+      "day_1": {
+        "accuracy": 0.9523809523809523,
+        "count": 84,
+        "expected_class": "new"
+      },
+      "day_2": {
+        "accuracy": 0.2857142857142857,
+        "count": 14,
+        "expected_class": "new"
+      },
+      "day_3": {
+        "accuracy": 0.9866666666666667,
+        "count": 75,
+        "expected_class": "mid"
+      },
+      "day_4": {
+        "accuracy": 0.8888888888888888,
+        "count": 18,
+        "expected_class": "mid"
+      },
+      "day_5": {
+        "accuracy": 0.9539748953974896,
+        "count": 239,
+        "expected_class": "old"
+      },
+      "day_6": {
+        "accuracy": 0.7647058823529411,
+        "count": 17,
+        "expected_class": "old"
+      },
+      "day_7": {
+        "accuracy": 0.8947368421052632,
+        "count": 19,
+        "expected_class": "old"
+      }
+    },
+    "boundary_analysis": {
+      "new/mid boundary": {
+        "day2_predicted_as_mid": 0.7142857142857143,
+        "day3_predicted_as_new": 0.013333333333333334,
+        "day2_accuracy": 0.2857142857142857,
+        "day3_accuracy": 0.9866666666666667
+      },
+      "mid/old boundary": {
+        "day4_predicted_as_old": 0.0,
+        "day5_predicted_as_mid": 0.016736401673640166,
+        "day4_accuracy": 0.8888888888888888,
+        "day5_accuracy": 0.9539748953974896
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8996763754045307,
+    "precision": 0.8993836917973453,
+    "recall": 0.8996763754045307,
+    "f1": 0.8992586625966666,
+    "per_class": {
+      "new": {
+        "precision": 0.8064516129032258,
+        "recall": 0.7692307692307693,
+        "f1-score": 0.7874015748031497,
+        "support": 65.0
+      },
+      "mid": {
+        "precision": 0.8636363636363636,
+        "recall": 0.9193548387096774,
+        "f1-score": 0.890625,
+        "support": 62.0
+      },
+      "old": {
+        "precision": 0.9447513812154696,
+        "recall": 0.9395604395604396,
+        "f1-score": 0.9421487603305785,
+        "support": 182.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        50,
+        7,
+        8
+      ],
+      [
+        3,
+        57,
+        2
+      ],
+      [
+        9,
+        2,
+        171
+      ]
+    ],
+    "per_day": {
+      "day_1": {
+        "accuracy": 0.875,
+        "count": 56,
+        "expected_class": "new"
+      },
+      "day_2": {
+        "accuracy": 0.1111111111111111,
+        "count": 9,
+        "expected_class": "new"
+      },
+      "day_3": {
+        "accuracy": 0.96,
+        "count": 50,
+        "expected_class": "mid"
+      },
+      "day_4": {
+        "accuracy": 0.75,
+        "count": 12,
+        "expected_class": "mid"
+      },
+      "day_5": {
+        "accuracy": 0.9371069182389937,
+        "count": 159,
+        "expected_class": "old"
+      },
+      "day_6": {
+        "accuracy": 1.0,
+        "count": 11,
+        "expected_class": "old"
+      },
+      "day_7": {
+        "accuracy": 0.9166666666666666,
+        "count": 12,
+        "expected_class": "old"
+      }
+    },
+    "boundary_analysis": {
+      "new/mid boundary": {
+        "day2_predicted_as_mid": 0.6666666666666666,
+        "day3_predicted_as_new": 0.02,
+        "day2_accuracy": 0.1111111111111111,
+        "day3_accuracy": 0.96
+      },
+      "mid/old boundary": {
+        "day4_predicted_as_old": 0.08333333333333333,
+        "day5_predicted_as_mid": 0.006289308176100629,
+        "day4_accuracy": 0.75,
+        "day5_accuracy": 0.9371069182389937
+      }
+    }
+  },
+  "hyperparameters": {
+    "batch_size": 8,
+    "max_epochs": 35,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.1,
+    "warmup_epochs": 3,
+    "patience": 8,
+    "freeze_epochs": 3,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "mixup_prob": 0.5,
+    "num_workers": 0
+  },
+  "timestamp": "2026-10-14T09:44:45.382825"
+}
