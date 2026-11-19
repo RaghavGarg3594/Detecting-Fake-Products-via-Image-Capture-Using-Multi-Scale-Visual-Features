@@ -1,0 +1,116 @@
+{
+  "Full Test Set (309 images)": {
+    "convnext_tiny": 93.53,
+    "efficientnet_b3": 91.91,
+    "ensemble": 94.17,
+    "ens_report": {
+      "new": {
+        "precision": 0.9622641509433962,
+        "recall": 0.7846153846153846,
+        "f1-score": 0.864406779661017,
+        "support": 65.0
+      },
+      "mid": {
+        "precision": 0.9375,
+        "recall": 0.967741935483871,
+        "f1-score": 0.9523809523809523,
+        "support": 62.0
+      },
+      "old": {
+        "precision": 0.9375,
+        "recall": 0.989010989010989,
+        "f1-score": 0.9625668449197861,
+        "support": 182.0
+      },
+      "accuracy": 0.941747572815534,
+      "macro avg": {
+        "precision": 0.9457547169811321,
+        "recall": 0.9137894363700815,
+        "f1-score": 0.9264515256539184,
+        "support": 309.0
+      },
+      "weighted avg": {
+        "precision": 0.9427092874152776,
+        "recall": 0.941747572815534,
+        "f1-score": 0.9398745161844214,
+        "support": 309.0
+      }
+    }
+  },
+  "10x Dataset (74 images - old_raghav)": {
+    "convnext_tiny": 85.14,
+    "efficientnet_b3": 78.38,
+    "ensemble": 86.49,
+    "ens_report": {
+      "new": {
+        "precision": 1.0,
+        "recall": 0.6521739130434783,
+        "f1-score": 0.7894736842105263,
+        "support": 23.0
+      },
+      "mid": {
+        "precision": 0.8260869565217391,
+        "recall": 0.95,
+        "f1-score": 0.8837209302325582,
+        "support": 20.0
+      },
+      "old": {
+        "precision": 0.8333333333333334,
+        "recall": 0.967741935483871,
+        "f1-score": 0.8955223880597015,
+        "support": 31.0
+      },
+      "accuracy": 0.8648648648648649,
+      "macro avg": {
+        "precision": 0.8864734299516909,
+        "recall": 0.8566386161757831,
+        "f1-score": 0.856239000834262,
+        "support": 74.0
+      },
+      "weighted avg": {
+        "precision": 0.8831766549157855,
+        "recall": 0.8648648648648649,
+        "f1-score": 0.8593717212343787,
+        "support": 74.0
+      }
+    }
+  },
+  "New Set (235 images - new_raghav)": {
+    "convnext_tiny": 96.17,
+    "efficientnet_b3": 96.17,
+    "ensemble": 96.6,
+    "ens_report": {
+      "new": {
+        "precision": 0.9473684210526315,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.9,
+        "support": 42.0
+      },
+      "mid": {
+        "precision": 1.0,
+        "recall": 0.9761904761904762,
+        "f1-score": 0.9879518072289156,
+        "support": 42.0
+      },
+      "old": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9933774834437086,
+        "f1-score": 0.9771986970684039,
+        "support": 151.0
+      },
+      "accuracy": 0.9659574468085106,
+      "macro avg": {
+        "precision": 0.9696356275303644,
+        "recall": 0.9422369389256806,
+        "f1-score": 0.9550501680991065,
+        "support": 235.0
+      },
+      "weighted avg": {
+        "precision": 0.9658799207511414,
+        "recall": 0.9659574468085106,
+        "f1-score": 0.9653233155784828,
+        "support": 235.0
+      }
+    }
+  }
+}
