@@ -1,0 +1,971 @@
+[
+  {
+    "model": "convnext_tiny_224",
+    "subsets": {
+      "Full Test Set (309 images)": {
+        "baseline": {
+          "accuracy": 92.56,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 81.03,
+            "mid": 91.85,
+            "old": 96.46
+          },
+          "confusion_matrix": [
+            [
+              47,
+              10,
+              8
+            ],
+            [
+              0,
+              62,
+              0
+            ],
+            [
+              4,
+              1,
+              177
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 76.05,
+          "delta_vs_baseline": -16.5,
+          "per_class": {
+            "new": 60.13,
+            "mid": 72.18,
+            "old": 84.94
+          },
+          "confusion_matrix": [
+            [
+              46,
+              12,
+              7
+            ],
+            [
+              12,
+              48,
+              2
+            ],
+            [
+              30,
+              11,
+              141
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 31.39,
+          "delta_vs_baseline": -61.17,
+          "per_class": {
+            "new": 14.81,
+            "mid": 36.08,
+            "old": 30.77
+          },
+          "confusion_matrix": [
+            [
+              6,
+              56,
+              3
+            ],
+            [
+              3,
+              57,
+              2
+            ],
+            [
+              7,
+              141,
+              34
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 30.1,
+          "delta_vs_baseline": -62.46,
+          "per_class": {
+            "new": 5.48,
+            "mid": 36.36,
+            "old": 28.84
+          },
+          "confusion_matrix": [
+            [
+              2,
+              62,
+              1
+            ],
+            [
+              1,
+              60,
+              1
+            ],
+            [
+              5,
+              146,
+              31
+            ]
+          ]
+        }
+      },
+      "10x Dataset (74 images - old_raghav continuous)": {
+        "baseline": {
+          "accuracy": 85.14,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 72.22,
+            "mid": 81.63,
+            "old": 95.24
+          },
+          "confusion_matrix": [
+            [
+              13,
+              8,
+              2
+            ],
+            [
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              1,
+              30
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 47.3,
+          "delta_vs_baseline": -37.84,
+          "per_class": {
+            "new": 53.97,
+            "mid": 32.43,
+            "old": 50.0
+          },
+          "confusion_matrix": [
+            [
+              17,
+              3,
+              3
+            ],
+            [
+              12,
+              6,
+              2
+            ],
+            [
+              11,
+              8,
+              12
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 32.43,
+          "delta_vs_baseline": -52.7,
+          "per_class": {
+            "new": 35.29,
+            "mid": 40.0,
+            "old": 15.38
+          },
+          "confusion_matrix": [
+            [
+              6,
+              14,
+              3
+            ],
+            [
+              3,
+              15,
+              2
+            ],
+            [
+              2,
+              26,
+              3
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 31.08,
+          "delta_vs_baseline": -54.05,
+          "per_class": {
+            "new": 8.0,
+            "mid": 42.7,
+            "old": 17.65
+          },
+          "confusion_matrix": [
+            [
+              1,
+              22,
+              0
+            ],
+            [
+              1,
+              19,
+              0
+            ],
+            [
+              0,
+              28,
+              3
+            ]
+          ]
+        }
+      },
+      "New Set (235 images - new_raghav random captures)": {
+        "baseline": {
+          "accuracy": 94.89,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 85.0,
+            "mid": 97.67,
+            "old": 96.71
+          },
+          "confusion_matrix": [
+            [
+              34,
+              2,
+              6
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              4,
+              0,
+              147
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 85.11,
+          "delta_vs_baseline": -9.79,
+          "per_class": {
+            "new": 64.44,
+            "mid": 87.5,
+            "old": 90.85
+          },
+          "confusion_matrix": [
+            [
+              29,
+              9,
+              4
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              19,
+              3,
+              129
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 31.06,
+          "delta_vs_baseline": -63.83,
+          "per_class": {
+            "new": 0.0,
+            "mid": 34.85,
+            "old": 34.07
+          },
+          "confusion_matrix": [
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              5,
+              115,
+              31
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 29.79,
+          "delta_vs_baseline": -65.11,
+          "per_class": {
+            "new": 4.17,
+            "mid": 34.02,
+            "old": 30.94
+          },
+          "confusion_matrix": [
+            [
+              1,
+              40,
+              1
+            ],
+            [
+              0,
+              41,
+              1
+            ],
+            [
+              5,
+              118,
+              28
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "model": "efficientnet_b3_300",
+    "subsets": {
+      "Full Test Set (309 images)": {
+        "baseline": {
+          "accuracy": 88.03,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 76.42,
+            "mid": 87.22,
+            "old": 92.27
+          },
+          "confusion_matrix": [
+            [
+              47,
+              7,
+              11
+            ],
+            [
+              2,
+              58,
+              2
+            ],
+            [
+              9,
+              6,
+              167
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 77.02,
+          "delta_vs_baseline": -11.0,
+          "per_class": {
+            "new": 61.63,
+            "mid": 78.69,
+            "old": 84.57
+          },
+          "confusion_matrix": [
+            [
+              53,
+              7,
+              5
+            ],
+            [
+              14,
+              48,
+              0
+            ],
+            [
+              40,
+              5,
+              137
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 45.95,
+          "delta_vs_baseline": -42.07,
+          "per_class": {
+            "new": 35.64,
+            "mid": 40.32,
+            "old": 55.02
+          },
+          "confusion_matrix": [
+            [
+              18,
+              39,
+              8
+            ],
+            [
+              7,
+              50,
+              5
+            ],
+            [
+              11,
+              97,
+              74
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 57.61,
+          "delta_vs_baseline": -30.42,
+          "per_class": {
+            "new": 49.18,
+            "mid": 45.03,
+            "old": 68.85
+          },
+          "confusion_matrix": [
+            [
+              30,
+              25,
+              10
+            ],
+            [
+              11,
+              43,
+              8
+            ],
+            [
+              16,
+              61,
+              105
+            ]
+          ]
+        }
+      },
+      "10x Dataset (74 images - old_raghav continuous)": {
+        "baseline": {
+          "accuracy": 74.32,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 69.77,
+            "mid": 76.0,
+            "old": 76.36
+          },
+          "confusion_matrix": [
+            [
+              15,
+              6,
+              2
+            ],
+            [
+              0,
+              19,
+              1
+            ],
+            [
+              5,
+              5,
+              21
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 51.35,
+          "delta_vs_baseline": -22.97,
+          "per_class": {
+            "new": 52.31,
+            "mid": 48.78,
+            "old": 52.38
+          },
+          "confusion_matrix": [
+            [
+              17,
+              6,
+              0
+            ],
+            [
+              10,
+              10,
+              0
+            ],
+            [
+              15,
+              5,
+              11
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 40.54,
+          "delta_vs_baseline": -33.78,
+          "per_class": {
+            "new": 52.17,
+            "mid": 33.33,
+            "old": 37.5
+          },
+          "confusion_matrix": [
+            [
+              12,
+              7,
+              4
+            ],
+            [
+              7,
+              9,
+              4
+            ],
+            [
+              4,
+              18,
+              9
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 50.0,
+          "delta_vs_baseline": -24.32,
+          "per_class": {
+            "new": 56.0,
+            "mid": 33.33,
+            "old": 60.0
+          },
+          "confusion_matrix": [
+            [
+              14,
+              7,
+              2
+            ],
+            [
+              10,
+              8,
+              2
+            ],
+            [
+              3,
+              13,
+              15
+            ]
+          ]
+        }
+      },
+      "New Set (235 images - new_raghav random captures)": {
+        "baseline": {
+          "accuracy": 92.34,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 80.0,
+            "mid": 93.98,
+            "old": 95.11
+          },
+          "confusion_matrix": [
+            [
+              32,
+              1,
+              9
+            ],
+            [
+              2,
+              39,
+              1
+            ],
+            [
+              4,
+              1,
+              146
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 85.11,
+          "delta_vs_baseline": -7.23,
+          "per_class": {
+            "new": 67.29,
+            "mid": 93.83,
+            "old": 89.36
+          },
+          "confusion_matrix": [
+            [
+              36,
+              1,
+              5
+            ],
+            [
+              4,
+              38,
+              0
+            ],
+            [
+              25,
+              0,
+              126
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 47.66,
+          "delta_vs_baseline": -44.68,
+          "per_class": {
+            "new": 21.82,
+            "mid": 42.27,
+            "old": 58.82
+          },
+          "confusion_matrix": [
+            [
+              6,
+              32,
+              4
+            ],
+            [
+              0,
+              41,
+              1
+            ],
+            [
+              7,
+              79,
+              65
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 60.0,
+          "delta_vs_baseline": -32.34,
+          "per_class": {
+            "new": 44.44,
+            "mid": 48.95,
+            "old": 70.59
+          },
+          "confusion_matrix": [
+            [
+              16,
+              18,
+              8
+            ],
+            [
+              1,
+              35,
+              6
+            ],
+            [
+              13,
+              48,
+              90
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "model": "convnext_tiny_384",
+    "subsets": {
+      "Full Test Set (309 images)": {
+        "baseline": {
+          "accuracy": 89.97,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 78.74,
+            "mid": 89.06,
+            "old": 94.21
+          },
+          "confusion_matrix": [
+            [
+              50,
+              7,
+              8
+            ],
+            [
+              3,
+              57,
+              2
+            ],
+            [
+              9,
+              2,
+              171
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 77.02,
+          "delta_vs_baseline": -12.94,
+          "per_class": {
+            "new": 58.11,
+            "mid": 75.0,
+            "old": 85.96
+          },
+          "confusion_matrix": [
+            [
+              43,
+              11,
+              11
+            ],
+            [
+              12,
+              48,
+              2
+            ],
+            [
+              28,
+              7,
+              147
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 33.98,
+          "delta_vs_baseline": -55.99,
+          "per_class": {
+            "new": 30.38,
+            "mid": 37.11,
+            "old": 30.77
+          },
+          "confusion_matrix": [
+            [
+              12,
+              51,
+              2
+            ],
+            [
+              0,
+              59,
+              3
+            ],
+            [
+              2,
+              146,
+              34
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 41.1,
+          "delta_vs_baseline": -48.87,
+          "per_class": {
+            "new": 23.68,
+            "mid": 38.06,
+            "old": 49.8
+          },
+          "confusion_matrix": [
+            [
+              9,
+              53,
+              3
+            ],
+            [
+              2,
+              55,
+              5
+            ],
+            [
+              0,
+              119,
+              63
+            ]
+          ]
+        }
+      },
+      "10x Dataset (74 images - old_raghav continuous)": {
+        "baseline": {
+          "accuracy": 78.38,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 66.67,
+            "mid": 75.56,
+            "old": 87.5
+          },
+          "confusion_matrix": [
+            [
+              13,
+              6,
+              4
+            ],
+            [
+              2,
+              17,
+              1
+            ],
+            [
+              1,
+              2,
+              28
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 51.35,
+          "delta_vs_baseline": -27.03,
+          "per_class": {
+            "new": 50.91,
+            "mid": 44.44,
+            "old": 58.33
+          },
+          "confusion_matrix": [
+            [
+              14,
+              8,
+              1
+            ],
+            [
+              8,
+              10,
+              2
+            ],
+            [
+              10,
+              7,
+              14
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 39.19,
+          "delta_vs_baseline": -39.19,
+          "per_class": {
+            "new": 50.0,
+            "mid": 44.74,
+            "old": 20.0
+          },
+          "confusion_matrix": [
+            [
+              8,
+              13,
+              2
+            ],
+            [
+              0,
+              17,
+              3
+            ],
+            [
+              1,
+              26,
+              4
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 43.24,
+          "delta_vs_baseline": -35.14,
+          "per_class": {
+            "new": 48.48,
+            "mid": 42.25,
+            "old": 40.91
+          },
+          "confusion_matrix": [
+            [
+              8,
+              14,
+              1
+            ],
+            [
+              2,
+              15,
+              3
+            ],
+            [
+              0,
+              22,
+              9
+            ]
+          ]
+        }
+      },
+      "New Set (235 images - new_raghav random captures)": {
+        "baseline": {
+          "accuracy": 93.62,
+          "delta_vs_baseline": 0.0,
+          "per_class": {
+            "new": 84.09,
+            "mid": 96.39,
+            "old": 95.65
+          },
+          "confusion_matrix": [
+            [
+              37,
+              1,
+              4
+            ],
+            [
+              1,
+              40,
+              1
+            ],
+            [
+              8,
+              0,
+              143
+            ]
+          ]
+        },
+        "cotf": {
+          "accuracy": 85.11,
+          "delta_vs_baseline": -8.51,
+          "per_class": {
+            "new": 62.37,
+            "mid": 91.57,
+            "old": 90.48
+          },
+          "confusion_matrix": [
+            [
+              29,
+              3,
+              10
+            ],
+            [
+              4,
+              38,
+              0
+            ],
+            [
+              18,
+              0,
+              133
+            ]
+          ]
+        },
+        "albedo": {
+          "accuracy": 32.34,
+          "delta_vs_baseline": -61.28,
+          "per_class": {
+            "new": 17.02,
+            "mid": 34.71,
+            "old": 33.15
+          },
+          "confusion_matrix": [
+            [
+              4,
+              38,
+              0
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              1,
+              120,
+              30
+            ]
+          ]
+        },
+        "combined": {
+          "accuracy": 40.43,
+          "delta_vs_baseline": -53.19,
+          "per_class": {
+            "new": 4.65,
+            "mid": 36.7,
+            "old": 51.67
+          },
+          "confusion_matrix": [
+            [
+              1,
+              39,
+              2
+            ],
+            [
+              0,
+              40,
+              2
+            ],
+            [
+              0,
+              97,
+              54
+            ]
+          ]
+        }
+      }
+    }
+  }
+]
