@@ -1,0 +1,26 @@
+{
+  "Full Test Set (309 images)": {
+    "accuracy": 95.15,
+    "per_class": {
+      "new": 87.8,
+      "mid": 96.77,
+      "old": 97.04
+    }
+  },
+  "10x Dataset (74 images - old_raghav)": {
+    "accuracy": 89.19,
+    "per_class": {
+      "new": 80.95,
+      "mid": 92.68,
+      "old": 92.31
+    }
+  },
+  "New Set (235 images - new_raghav)": {
+    "accuracy": 97.02,
+    "per_class": {
+      "new": 91.36,
+      "mid": 98.8,
+      "old": 98.04
+    }
+  }
+}
