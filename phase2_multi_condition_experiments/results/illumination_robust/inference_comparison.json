@@ -1,0 +1,341 @@
+[
+  {
+    "model": "convnext_tiny_224",
+    "modes": {
+      "baseline": {
+        "test_accuracy": 92.56,
+        "baseline_prev": 92.56,
+        "delta_vs_prev": -0.0,
+        "per_class_f1": {
+          "new": 81.03,
+          "mid": 91.85,
+          "old": 96.46
+        },
+        "confusion_matrix": [
+          [
+            47,
+            10,
+            8
+          ],
+          [
+            0,
+            62,
+            0
+          ],
+          [
+            4,
+            1,
+            177
+          ]
+        ]
+      },
+      "albedo": {
+        "test_accuracy": 78.32,
+        "baseline_prev": 92.56,
+        "delta_vs_prev": -14.24,
+        "per_class_f1": {
+          "new": 41.86,
+          "mid": 76.27,
+          "old": 86.47
+        },
+        "confusion_matrix": [
+          [
+            18,
+            8,
+            39
+          ],
+          [
+            3,
+            45,
+            14
+          ],
+          [
+            0,
+            3,
+            179
+          ]
+        ]
+      },
+      "exposure": {
+        "test_accuracy": 74.76,
+        "baseline_prev": 92.56,
+        "delta_vs_prev": -17.8,
+        "per_class_f1": {
+          "new": 23.68,
+          "mid": 72.18,
+          "old": 85.09
+        },
+        "confusion_matrix": [
+          [
+            9,
+            15,
+            41
+          ],
+          [
+            2,
+            48,
+            12
+          ],
+          [
+            0,
+            8,
+            174
+          ]
+        ]
+      },
+      "combined": {
+        "test_accuracy": 49.84,
+        "baseline_prev": 92.56,
+        "delta_vs_prev": -42.72,
+        "per_class_f1": {
+          "new": 3.03,
+          "mid": 26.92,
+          "old": 66.67
+        },
+        "confusion_matrix": [
+          [
+            1,
+            23,
+            41
+          ],
+          [
+            0,
+            21,
+            41
+          ],
+          [
+            0,
+            50,
+            132
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "model": "efficientnet_b3_300",
+    "modes": {
+      "baseline": {
+        "test_accuracy": 88.03,
+        "baseline_prev": 88.03,
+        "delta_vs_prev": -0.0,
+        "per_class_f1": {
+          "new": 76.42,
+          "mid": 87.22,
+          "old": 92.27
+        },
+        "confusion_matrix": [
+          [
+            47,
+            7,
+            11
+          ],
+          [
+            2,
+            58,
+            2
+          ],
+          [
+            9,
+            6,
+            167
+          ]
+        ]
+      },
+      "albedo": {
+        "test_accuracy": 78.96,
+        "baseline_prev": 88.03,
+        "delta_vs_prev": -9.07,
+        "per_class_f1": {
+          "new": 54.72,
+          "mid": 81.75,
+          "old": 84.8
+        },
+        "confusion_matrix": [
+          [
+            29,
+            8,
+            28
+          ],
+          [
+            0,
+            56,
+            6
+          ],
+          [
+            12,
+            11,
+            159
+          ]
+        ]
+      },
+      "exposure": {
+        "test_accuracy": 75.08,
+        "baseline_prev": 88.03,
+        "delta_vs_prev": -12.95,
+        "per_class_f1": {
+          "new": 53.21,
+          "mid": 72.73,
+          "old": 82.51
+        },
+        "confusion_matrix": [
+          [
+            29,
+            11,
+            25
+          ],
+          [
+            2,
+            52,
+            8
+          ],
+          [
+            13,
+            18,
+            151
+          ]
+        ]
+      },
+      "combined": {
+        "test_accuracy": 50.81,
+        "baseline_prev": 88.03,
+        "delta_vs_prev": -37.22,
+        "per_class_f1": {
+          "new": 37.66,
+          "mid": 46.38,
+          "old": 58.9
+        },
+        "confusion_matrix": [
+          [
+            29,
+            12,
+            24
+          ],
+          [
+            6,
+            32,
+            24
+          ],
+          [
+            54,
+            32,
+            96
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "model": "convnext_tiny_384",
+    "modes": {
+      "baseline": {
+        "test_accuracy": 89.97,
+        "baseline_prev": 89.97,
+        "delta_vs_prev": -0.0,
+        "per_class_f1": {
+          "new": 78.74,
+          "mid": 89.06,
+          "old": 94.21
+        },
+        "confusion_matrix": [
+          [
+            50,
+            7,
+            8
+          ],
+          [
+            3,
+            57,
+            2
+          ],
+          [
+            9,
+            2,
+            171
+          ]
+        ]
+      },
+      "albedo": {
+        "test_accuracy": 69.9,
+        "baseline_prev": 89.97,
+        "delta_vs_prev": -20.07,
+        "per_class_f1": {
+          "new": 38.83,
+          "mid": 61.19,
+          "old": 81.36
+        },
+        "confusion_matrix": [
+          [
+            20,
+            8,
+            37
+          ],
+          [
+            14,
+            41,
+            7
+          ],
+          [
+            4,
+            23,
+            155
+          ]
+        ]
+      },
+      "exposure": {
+        "test_accuracy": 64.08,
+        "baseline_prev": 89.97,
+        "delta_vs_prev": -25.89,
+        "per_class_f1": {
+          "new": 23.53,
+          "mid": 55.42,
+          "old": 77.38
+        },
+        "confusion_matrix": [
+          [
+            10,
+            21,
+            34
+          ],
+          [
+            7,
+            46,
+            9
+          ],
+          [
+            3,
+            37,
+            142
+          ]
+        ]
+      },
+      "combined": {
+        "test_accuracy": 33.98,
+        "baseline_prev": 89.97,
+        "delta_vs_prev": -55.99,
+        "per_class_f1": {
+          "new": 0.0,
+          "mid": 21.83,
+          "old": 51.12
+        },
+        "confusion_matrix": [
+          [
+            0,
+            48,
+            17
+          ],
+          [
+            3,
+            25,
+            34
+          ],
+          [
+            8,
+            94,
+            80
+          ]
+        ]
+      }
+    }
+  }
+]
