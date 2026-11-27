@@ -1,0 +1,20 @@
+{
+  "brand": "adidas",
+  "person": "both",
+  "arch": "deit_s",
+  "size": 224,
+  "variant": "raw",
+  "seed": 1,
+  "epochs": 30,
+  "lr": 0.0001,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "deit_small_patch16_224.fb_in1k",
+  "latency_ms": 20.935354232788086,
+  "params_M": 21.666049,
+  "train_secs": 349.37338852882385,
+  "ckpt": "models\\adidas\\deit_s_224_raw_both_all_bce_s1.pth"
+}
