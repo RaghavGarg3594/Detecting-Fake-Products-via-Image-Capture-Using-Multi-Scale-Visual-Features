@@ -1,0 +1,5 @@
+brand,feat,view,person,head,train_zooms,test_zooms,tag,reg,test_acc,test_bal_acc,test_f1,test_auc,test_precision,test_recall,test_n,test_tn,test_fp,test_fn,test_tp,test_bal_acc_lo,test_bal_acc_hi,test_bal_acc_3x,test_bal_acc_6x,test_bal_acc_10x,secs
+jockey,dinov2_b__raw,global,raghav+shashwat,ridge,all,all,combined,0.01,0.9728260869565217,0.972872340425532,0.9733333333333334,0.9955378250591017,0.9759358288770054,0.9707446808510638,736,351,9,11,365,0.9493763604072607,0.9915793426184658,0.9652777777777778,0.9490740740740741,0.9888888888888889,5.142868995666504
+jockey,convnext_t_ms__raw,ms,raghav+shashwat,ridge,all,all,combined,0.001,1.0,1.0,1.0,1.0,1.0,1.0,736,360,0,0,376,1.0,1.0,1.0,1.0,1.0,10.314229011535645
+jockey,dinov2_l__raw,ms,raghav+shashwat,ridge,all,all,combined,0.1,1.0,1.0,1.0,1.0,1.0,1.0,736,360,0,0,376,1.0,1.0,1.0,1.0,1.0,9.722778558731079
+jockey,dinov2_s__raw,ms,raghav+shashwat,ridge,all,all,combined,0.001,0.998641304347826,0.9986111111111111,0.99867197875166,0.9997857565011821,0.9973474801061007,1.0,736,359,1,0,376,0.9960416666666666,1.0,1.0,1.0,0.9972222222222222,5.861855506896973
