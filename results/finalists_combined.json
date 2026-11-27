@@ -1,0 +1,34 @@
+[
+  {
+    "name": "adidas_combined_probe",
+    "kind": "probe",
+    "brand": "adidas",
+    "train_person": "both",
+    "ckpt": "models/adidas/probe_combined_dinov2_l__raw_ms.npz",
+    "logged_preds": "results/adidas/preds/holdout__dinov2_l__raw__ms__raghav+shashwat__ridge__all__all.csv"
+  },
+  {
+    "name": "adidas_combined_ft_deit_s",
+    "kind": "finetune",
+    "brand": "adidas",
+    "train_person": "both",
+    "ckpt": "models/adidas/deit_s_224_raw_both_all_bce_s0.pth",
+    "logged_preds": "results/adidas/finetune/preds__deit_s_224_raw_both_all_bce_s0.csv"
+  },
+  {
+    "name": "jockey_combined_probe",
+    "kind": "probe",
+    "brand": "jockey",
+    "train_person": "both",
+    "ckpt": "models/jockey/probe_combined_dinov2_l__raw_ms.npz",
+    "logged_preds": "results/jockey/preds/holdout__dinov2_l__raw__ms__raghav+shashwat__ridge__all__all.csv"
+  },
+  {
+    "name": "jockey_combined_ft_vit_s16",
+    "kind": "finetune",
+    "brand": "jockey",
+    "train_person": "both",
+    "ckpt": "models/jockey/vit_s16_224_raw_both_all_bce_s0.pth",
+    "logged_preds": "results/jockey/finetune/preds__vit_s16_224_raw_both_all_bce_s0.csv"
+  }
+]

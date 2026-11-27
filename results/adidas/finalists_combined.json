@@ -1,0 +1,103 @@
+{
+  "frozen": {
+    "feat": "dinov2_l__raw",
+    "view": "ms",
+    "cv_bal_acc": 0.9950212180981411,
+    "cv_auc": 0.9998565537027077,
+    "ranking": [
+      {
+        "feat": "dinov2_l__raw",
+        "view": "ms",
+        "cv_bal_acc": 0.9950212180981411,
+        "cv_auc": 0.9998565537027077
+      },
+      {
+        "feat": "dinov2_l__norm",
+        "view": "ms",
+        "cv_bal_acc": 0.9929771083617238,
+        "cv_auc": 0.9998087382702768
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "gl",
+        "cv_bal_acc": 0.991100352638814,
+        "cv_auc": 0.9997848305540614
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "mid",
+        "cv_bal_acc": 0.9880222341760804,
+        "cv_auc": 0.9996652919729844
+      },
+      {
+        "feat": "dinov2_b__raw",
+        "view": "ms",
+        "cv_bal_acc": 0.9840296455681072,
+        "cv_auc": 0.9989958759189528
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "all",
+        "cv_bal_acc": 0.982128982128982,
+        "cv_auc": 0.9982069212838444
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "global",
+        "cv_bal_acc": 0.9799414260952722,
+        "cv_auc": 0.998338413723029
+      },
+      {
+        "feat": "convnext_t_ms__raw",
+        "view": "ms",
+        "cv_bal_acc": 0.9799175183790568,
+        "cv_auc": 0.9988404757635528
+      }
+    ]
+  },
+  "finetune": {
+    "arch": "deit_s",
+    "ranking": [
+      {
+        "arch": "deit_s",
+        "val_bal_acc": 0.9838709677419356,
+        "params_M": 21.666049
+      },
+      {
+        "arch": "vit_s16",
+        "val_bal_acc": 0.9838709677419356,
+        "params_M": 21.666049
+      },
+      {
+        "arch": "convnext_t",
+        "val_bal_acc": 0.9838709677419356,
+        "params_M": 27.820897
+      },
+      {
+        "arch": "swin_t",
+        "val_bal_acc": 0.9526209677419356,
+        "params_M": 27.520123
+      },
+      {
+        "arch": "resnet50",
+        "val_bal_acc": 0.9516129032258064,
+        "params_M": 23.510081
+      },
+      {
+        "arch": "effnet_b0",
+        "val_bal_acc": 0.9359879032258064,
+        "params_M": 4.008829
+      },
+      {
+        "arch": "mobilenetv3",
+        "val_bal_acc": 0.9037298387096776,
+        "params_M": 4.203313
+      },
+      {
+        "arch": "dinov2_s",
+        "val_bal_acc": 0.7474798387096775,
+        "params_M": 21.629185
+      }
+    ]
+  }
+}

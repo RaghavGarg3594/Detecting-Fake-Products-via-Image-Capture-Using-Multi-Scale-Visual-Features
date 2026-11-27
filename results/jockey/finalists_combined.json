@@ -1,0 +1,88 @@
+{
+  "frozen": {
+    "feat": "dinov2_l__raw",
+    "view": "ms",
+    "cv_bal_acc": 0.9920540161239884,
+    "cv_auc": 0.9997476908526494,
+    "ranking": [
+      {
+        "feat": "dinov2_l__raw",
+        "view": "ms",
+        "cv_bal_acc": 0.9920540161239884,
+        "cv_auc": 0.9997476908526494
+      },
+      {
+        "feat": "dinov2_l__norm",
+        "view": "ms",
+        "cv_bal_acc": 0.9918284785941468,
+        "cv_auc": 0.9995269584849248
+      },
+      {
+        "feat": "dinov2_b__raw",
+        "view": "all",
+        "cv_bal_acc": 0.9907877414975328,
+        "cv_auc": 0.999536873898817
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "all",
+        "cv_bal_acc": 0.9906660107239016,
+        "cv_auc": 0.9994685338153748
+      },
+      {
+        "feat": "dinov2_s__raw",
+        "view": "all",
+        "cv_bal_acc": 0.9891437658741964,
+        "cv_auc": 0.9995785186371644
+      },
+      {
+        "feat": "dinov2_b__raw",
+        "view": "ms",
+        "cv_bal_acc": 0.988708174114668,
+        "cv_auc": 0.9993082091999786
+      },
+      {
+        "feat": "dinov2_l__raw",
+        "view": "gl",
+        "cv_bal_acc": 0.988159012729866,
+        "cv_auc": 0.999502551312267
+      },
+      {
+        "feat": "dinov2_b__norm",
+        "view": "ms",
+        "cv_bal_acc": 0.986923170796818,
+        "cv_auc": 0.9992792256824474
+      }
+    ]
+  },
+  "finetune": {
+    "arch": "vit_s16",
+    "ranking": [
+      {
+        "arch": "vit_s16",
+        "val_bal_acc": 1.0,
+        "params_M": 21.666049
+      },
+      {
+        "arch": "mobilenetv3",
+        "val_bal_acc": 0.9908357628765792,
+        "params_M": 4.203313
+      },
+      {
+        "arch": "convnext_t",
+        "val_bal_acc": 0.9883381924198252,
+        "params_M": 27.820897
+      },
+      {
+        "arch": "effnet_b0",
+        "val_bal_acc": 0.9510495626822156,
+        "params_M": 4.008829
+      },
+      {
+        "arch": "dinov2_s",
+        "val_bal_acc": 0.5625024295432459,
+        "params_M": 21.629185
+      }
+    ]
+  }
+}
