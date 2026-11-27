@@ -1,0 +1,206 @@
+[
+ {
+  "name": "scales_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "scales",
+   "--feats",
+   "dinov2_b__raw,dinov2_l__raw,dinov2_s__raw,convnext_t_ms__raw"
+  ]
+ },
+ {
+  "name": "scales_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "scales",
+   "--feats",
+   "convnext_t_ms__raw,dinov2_b__raw,dinov2_l__raw,dinov2_s__raw"
+  ]
+ },
+ {
+  "name": "zoom_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "zoom",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_l__raw:ms"
+  ]
+ },
+ {
+  "name": "zoom_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "zoom",
+   "--feats",
+   "dinov2_b__raw:global,convnext_t_ms__raw:ms"
+  ]
+ },
+ {
+  "name": "combined_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "combined",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_l__raw:ms,dinov2_s__raw:global,convnext_t_ms__raw:ms"
+  ]
+ },
+ {
+  "name": "combined_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "combined",
+   "--feats",
+   "dinov2_b__raw:global,convnext_t_ms__raw:ms,dinov2_l__raw:ms,dinov2_s__raw:ms"
+  ]
+ },
+ {
+  "name": "multizoom_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.multizoom",
+   "--brand",
+   "adidas",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_l__raw:ms"
+  ]
+ },
+ {
+  "name": "multizoom_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.multizoom",
+   "--brand",
+   "jockey",
+   "--feats",
+   "dinov2_b__raw:global,convnext_t_ms__raw:ms"
+  ]
+ },
+ {
+  "name": "heads_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "heads",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_l__raw:ms"
+  ]
+ },
+ {
+  "name": "heads_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "heads",
+   "--feats",
+   "dinov2_b__raw:global,convnext_t_ms__raw:ms"
+  ]
+ },
+ {
+  "name": "da_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "da",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_b__raw:mid,dinov2_l__raw:global,dinov2_l__raw:gl,dinov2_l__raw:ms,dinov2_s__raw:global,convnext_t_ms__raw:ms,clip_b16__raw:global,resnet50__raw:global,mobilenetv3__raw:global"
+  ]
+ },
+ {
+  "name": "da_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "da",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_b__raw:ms,dinov2_l__raw:ms,dinov2_l__raw:global,dinov2_s__raw:ms,convnext_t_ms__raw:ms,convnext_t_ms__raw:global,clip_b16__raw:global,resnet50__raw:global,mobilenetv3__raw:global"
+  ]
+ },
+ {
+  "name": "variants2_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "variants",
+   "--feats",
+   "dinov2_b__raw:gl,dinov2_l__raw:gl,dinov2_s__raw:gl,dinov2_b__raw:all,dinov2_s__raw:all,dinov2_b__raw:mid"
+  ]
+ },
+ {
+  "name": "variants2_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "variants",
+   "--feats",
+   "dinov2_b__raw:gl,dinov2_l__raw:gl,dinov2_s__raw:gl,dinov2_b__raw:all,dinov2_s__raw:all,dinov2_b__raw:mid"
+  ]
+ },
+ {
+  "name": "da2_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "da",
+   "--feats",
+   "dinov2_b__raw:gl,dinov2_s__raw:gl,dinov2_b__raw:all,dinov2_s__raw:all,dinov2_b__norm:gl,dinov2_b__norm:ms,dinov2_l__norm:ms,dinov2_s__norm:ms"
+  ]
+ },
+ {
+  "name": "da2_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "da",
+   "--feats",
+   "dinov2_b__raw:gl,dinov2_s__raw:gl,dinov2_b__raw:all,dinov2_s__raw:all,dinov2_b__norm:gl,dinov2_b__norm:ms,dinov2_l__norm:ms,dinov2_s__norm:ms"
+  ]
+ }
+]
