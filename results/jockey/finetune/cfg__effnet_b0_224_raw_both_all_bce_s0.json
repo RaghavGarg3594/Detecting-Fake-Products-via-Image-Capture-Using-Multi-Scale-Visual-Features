@@ -1,0 +1,20 @@
+{
+  "brand": "jockey",
+  "person": "both",
+  "arch": "effnet_b0",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 12,
+  "lr": 0.0003,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "efficientnet_b0.ra_in1k",
+  "latency_ms": 14.543018341064453,
+  "params_M": 4.008829,
+  "train_secs": 293.3764817714691,
+  "ckpt": "models\\jockey\\effnet_b0_224_raw_both_all_bce_s0.pth"
+}
