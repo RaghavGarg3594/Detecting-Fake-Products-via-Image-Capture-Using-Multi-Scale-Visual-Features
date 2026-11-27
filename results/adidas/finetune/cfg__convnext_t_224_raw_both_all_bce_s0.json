@@ -1,0 +1,20 @@
+{
+  "brand": "adidas",
+  "person": "both",
+  "arch": "convnext_t",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 30,
+  "lr": 0.0001,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "convnext_tiny.fb_in22k_ft_in1k",
+  "latency_ms": 22.785191535949707,
+  "params_M": 27.820897,
+  "train_secs": 499.2795670032501,
+  "ckpt": "models\\adidas\\convnext_t_224_raw_both_all_bce_s0.pth"
+}
