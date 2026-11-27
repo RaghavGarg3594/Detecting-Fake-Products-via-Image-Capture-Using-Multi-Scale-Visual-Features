@@ -1,0 +1,11 @@
+person,brand,zoom,real_files,fake_files,real_unique,fake_unique
+raghav,adidas,2x,50,50,50,50
+raghav,adidas,5x,50,50,50,50
+shashwat,adidas,2x,53,52,53,52
+shashwat,adidas,5x,58,53,58,53
+raghav,jockey,3x,200,200,200,200
+raghav,jockey,6x,301,300,301,300
+raghav,jockey,10x,503,503,503,503
+shashwat,jockey,3x,208,200,206,200
+shashwat,jockey,6x,300,300,300,300
+shashwat,jockey,10x,569,851,500,600
