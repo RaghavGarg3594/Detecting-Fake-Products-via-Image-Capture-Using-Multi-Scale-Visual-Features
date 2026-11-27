@@ -1,0 +1,20 @@
+{
+  "brand": "adidas",
+  "person": "both",
+  "arch": "resnet50",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 30,
+  "lr": 0.0003,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "resnet50.a1_in1k",
+  "latency_ms": 5.279107093811035,
+  "params_M": 23.510081,
+  "train_secs": 140.49836206436157,
+  "ckpt": "models\\adidas\\resnet50_224_raw_both_all_bce_s0.pth"
+}
