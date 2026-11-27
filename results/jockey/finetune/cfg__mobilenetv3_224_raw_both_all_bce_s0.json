@@ -1,0 +1,20 @@
+{
+  "brand": "jockey",
+  "person": "both",
+  "arch": "mobilenetv3",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 12,
+  "lr": 0.0003,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "mobilenetv3_large_100.ra_in1k",
+  "latency_ms": 24.135169982910156,
+  "params_M": 4.203313,
+  "train_secs": 1062.4052441120148,
+  "ckpt": "models\\jockey\\mobilenetv3_224_raw_both_all_bce_s0.pth"
+}
