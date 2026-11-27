@@ -1,0 +1,32 @@
+# Global experiment configuration (mirrors src/fakeprod/common.py; edit there to change behaviour)
+seeds: [0, 1, 2]
+grouping:
+  unit: temporal block (contiguous capture-time block of one person x brand x class x zoom session)
+  n_blocks_per_session: 10
+  test_blocks: [2, 7]            # held-out test, never used for training/tuning/selection
+  burst_purge_fraction: 0.10     # first/last 10% of each block dropped when median frame gap < 0.2 s
+cv:
+  folds: 5
+  splitter: StratifiedGroupKFold (strata = class x zoom)
+  inner_folds: 3                 # hyper-parameter selection inside each training fold
+cache:
+  long_side_px: 2048
+multiscale_views:               # fraction of short side, max crops
+  global: [1.0, 1]
+  mid: [0.5, 6]
+  fine: [0.25, 8]
+  micro: [0.125, 8]
+crop_input_px: 224
+photometric_variants: [raw, norm, gray]
+ridge_c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+finetune:
+  optimizer: AdamW
+  weight_decay: 0.05
+  lr_transformer_convnext: 1.0e-4
+  lr_cnn: 3.0e-4
+  head_lr_multiplier: 10
+  schedule: 1 warm-up epoch + cosine
+  batch_size_224: 32
+  epochs: {adidas: 30, jockey: 12}
+  early_stopping_patience: 5
+  amp: true
