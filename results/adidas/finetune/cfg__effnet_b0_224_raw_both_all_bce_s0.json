@@ -1,0 +1,20 @@
+{
+  "brand": "adidas",
+  "person": "both",
+  "arch": "effnet_b0",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 30,
+  "lr": 0.0003,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "efficientnet_b0.ra_in1k",
+  "latency_ms": 29.227309226989746,
+  "params_M": 4.008829,
+  "train_secs": 355.11653780937195,
+  "ckpt": "models\\adidas\\effnet_b0_224_raw_both_all_bce_s0.pth"
+}
