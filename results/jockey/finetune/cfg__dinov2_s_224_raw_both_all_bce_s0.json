@@ -1,0 +1,20 @@
+{
+  "brand": "jockey",
+  "person": "both",
+  "arch": "dinov2_s",
+  "size": 224,
+  "variant": "raw",
+  "seed": 0,
+  "epochs": 12,
+  "lr": 0.0001,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "vit_small_patch14_dinov2.lvd142m",
+  "latency_ms": 22.243118286132812,
+  "params_M": 21.629185,
+  "train_secs": 694.5473692417145,
+  "ckpt": "models\\jockey\\dinov2_s_224_raw_both_all_bce_s0.pth"
+}
