@@ -1,0 +1,33 @@
+feat,person,eval,method,n,acc,bal_acc,precision,recall,f1,auc,tn,fp,fn,tp
+dinov2_b__raw:global,raghav,test,single 2x,1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_b__raw:global,raghav,test,single 5x,1000,0.825,0.825,0.8180039138943248,0.836,0.8269040553907022,0.969496,407,93,82,418
+dinov2_b__raw:global,raghav,test,late fusion (mean),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_b__raw:global,raghav,test,early fusion (concat),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_b__raw:global,raghav,external,single 2x,1000,0.483,0.48300000000000004,0.4908503767491927,0.912,0.6382085374387684,0.5261480000000001,27,473,44,456
+dinov2_b__raw:global,raghav,external,single 5x,1000,0.555,0.5549999999999999,0.5757575757575758,0.418,0.4843568945538818,0.5193639999999999,346,154,291,209
+dinov2_b__raw:global,raghav,external,late fusion (mean),1000,0.502,0.502,0.501358695652174,0.738,0.5970873786407767,0.530076,133,367,131,369
+dinov2_b__raw:global,raghav,external,early fusion (concat),1000,0.487,0.487,0.49265536723163844,0.872,0.6296028880866426,0.530708,51,449,64,436
+dinov2_b__raw:global,shashwat,test,single 2x,1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_b__raw:global,shashwat,test,single 5x,1000,0.952,0.952,0.9124087591240876,1.0,0.9541984732824428,1.0,452,48,0,500
+dinov2_b__raw:global,shashwat,test,late fusion (mean),1000,0.996,0.996,0.9920634920634921,1.0,0.9960159362549801,0.9999999999999999,496,4,0,500
+dinov2_b__raw:global,shashwat,test,early fusion (concat),1000,0.952,0.952,0.9124087591240876,1.0,0.9541984732824428,0.999976,452,48,0,500
+dinov2_b__raw:global,shashwat,external,single 2x,1000,0.676,0.6759999999999999,1.0,0.352,0.5207100591715976,0.9297880000000001,500,0,324,176
+dinov2_b__raw:global,shashwat,external,single 5x,1000,0.489,0.489,0.49443882709807885,0.978,0.6568166554734721,0.63578,0,500,11,489
+dinov2_b__raw:global,shashwat,external,late fusion (mean),1000,0.867,0.867,0.8306306306306306,0.922,0.8739336492890996,0.9320600000000001,406,94,39,461
+dinov2_b__raw:global,shashwat,external,early fusion (concat),1000,0.592,0.592,0.5506607929515418,1.0,0.7102272727272727,0.911864,92,408,0,500
+dinov2_l__raw:ms,raghav,test,single 2x,1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,raghav,test,single 5x,1000,0.961,0.9610000000000001,0.9276437847866419,1.0,0.9624639076034649,1.0,461,39,0,500
+dinov2_l__raw:ms,raghav,test,late fusion (mean),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,raghav,test,early fusion (concat),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,raghav,external,single 2x,1000,0.807,0.8069999999999999,0.8594847775175644,0.734,0.7918015102481122,0.8653600000000001,440,60,133,367
+dinov2_l__raw:ms,raghav,external,single 5x,1000,0.5,0.5,0.0,0.0,0.0,0.623688,500,0,500,0
+dinov2_l__raw:ms,raghav,external,late fusion (mean),1000,0.501,0.501,1.0,0.002,0.003992015968063872,0.8666119999999999,500,0,499,1
+dinov2_l__raw:ms,raghav,external,early fusion (concat),1000,0.565,0.565,1.0,0.13,0.23008849557522124,0.8707360000000001,500,0,435,65
+dinov2_l__raw:ms,shashwat,test,single 2x,1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,shashwat,test,single 5x,1000,0.952,0.952,0.9124087591240876,1.0,0.9541984732824428,1.0,452,48,0,500
+dinov2_l__raw:ms,shashwat,test,late fusion (mean),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,shashwat,test,early fusion (concat),1000,1.0,1.0,1.0,1.0,1.0,1.0,500,0,0,500
+dinov2_l__raw:ms,shashwat,external,single 2x,1000,0.658,0.658,0.9293478260869565,0.342,0.5,0.8407199999999999,487,13,329,171
+dinov2_l__raw:ms,shashwat,external,single 5x,1000,0.5,0.5,0.5,1.0,0.6666666666666666,0.8632639999999999,0,500,0,500
+dinov2_l__raw:ms,shashwat,external,late fusion (mean),1000,0.544,0.544,0.5230125523012552,1.0,0.6868131868131868,0.9147399999999999,44,456,0,500
+dinov2_l__raw:ms,shashwat,external,early fusion (concat),1000,0.5,0.5,0.5,1.0,0.6666666666666666,0.916188,0,500,0,500
