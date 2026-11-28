@@ -1,0 +1,108 @@
+{
+  "adidas": {
+    "brand": "adidas",
+    "backbone": "dinov2_b",
+    "timm_id": "vit_base_patch14_dinov2.lvd142m",
+    "multistage": false,
+    "variant": "raw",
+    "view": "global",
+    "dom": "phone_zoom",
+    "capinv": 0,
+    "pca": 0,
+    "C": 0.1,
+    "zooms": [
+      "2x",
+      "5x"
+    ],
+    "lopo": {
+      "R->S": 0.6285714285714286,
+      "S->R": 0.8049999999999999,
+      "mean": 0.7167857142857142
+    },
+    "honest_lopo": {
+      "R->S": 0.6285714285714286,
+      "S->R": 0.8049999999999999,
+      "mean": 0.7167857142857142
+    },
+    "oracle_lopo_optimistic": {
+      "R->S": 0.8737451737451738,
+      "S->R": 0.81,
+      "mean": 0.8418725868725869
+    },
+    "withinbrand_crossfit_pessimistic": {
+      "R->S": 0.45250965250965247,
+      "S->R": 0.7250000000000001,
+      "mean": 0.5887548262548263
+    },
+    "selection": "recipe chosen on the other brand's leave-one-phone-out results",
+    "seen_phone_test": {
+      "acc": 0.9878048780487805,
+      "bal_acc": 0.9880952380952381,
+      "auc": 0.9976190476190476,
+      "n": 82,
+      "per_zoom_acc": {
+        "2x": 1.0,
+        "5x": 0.9761904761904762
+      }
+    },
+    "domain_stats_keys": [
+      "raghav_2x",
+      "raghav_5x",
+      "shashwat_2x",
+      "shashwat_5x"
+    ]
+  },
+  "jockey": {
+    "brand": "jockey",
+    "backbone": "dinov2_l",
+    "timm_id": "vit_large_patch14_dinov2.lvd142m",
+    "multistage": false,
+    "variant": "gray",
+    "view": "ms",
+    "dom": "phone",
+    "capinv": 0,
+    "pca": 0,
+    "C": 1.0,
+    "zooms": [
+      "3x",
+      "6x",
+      "10x"
+    ],
+    "lopo": {
+      "R->S": 0.7496954658244981,
+      "S->R": 0.5346495374434466,
+      "mean": 0.6421725016339723
+    },
+    "honest_lopo": {
+      "R->S": 0.7496954658244981,
+      "S->R": 0.5346495374434466,
+      "mean": 0.6421725016339723
+    },
+    "oracle_lopo_optimistic": {
+      "R->S": 0.881871757274983,
+      "S->R": 0.8081914614721573,
+      "mean": 0.8450316093735701
+    },
+    "withinbrand_crossfit_pessimistic": {
+      "R->S": 0.7806437514098805,
+      "S->R": 0.6342645370660925,
+      "mean": 0.7074541442379865
+    },
+    "selection": "recipe chosen on the other brand's leave-one-phone-out results",
+    "seen_phone_test": {
+      "acc": 0.9945652173913043,
+      "bal_acc": 0.9946808510638299,
+      "auc": 0.9999630614657211,
+      "n": 736,
+      "per_zoom_acc": {
+        "3x": 1.0,
+        "6x": 0.9814814814814815,
+        "10x": 1.0
+      }
+    },
+    "domain_stats_keys": [
+      "raghav",
+      "shashwat"
+    ]
+  }
+}
