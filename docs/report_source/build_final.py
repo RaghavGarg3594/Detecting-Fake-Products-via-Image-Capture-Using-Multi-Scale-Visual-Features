@@ -1,7 +1,8 @@
 """Generate the final LaTeX report (layout of the department's sample report), compile it to PDF and convert to DOCX.
 
-  python report/final/build_final.py
-Numbers for Phases 3-5 are read from assets/*.json (computed from the saved result files by make_assets.py).
+  python docs/report_source/build_final.py
+Numbers for Phases 3-5 are read from results/report_numbers/*.json (computed from the saved result files by
+make_assets.py and make_assets_ext.py); figures are read from docs/figures.
 Phase 1 and Phase 2 numbers are the team's recorded results for those phases.
 """
 from __future__ import annotations
@@ -12,14 +13,15 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-A = HERE / "assets"
+A = HERE.parent / "figures"                              # figures used in the report
+NUM = HERE.parents[1] / "results" / "report_numbers"       # numbers used in the report
 OUT = HERE.parent  # report/
 NAME = "FakeProductDetection_Sumit_Panel3"
 DATE = "28/11/2026"
 
-pc = json.load(open(A / "final_per_class.json"))
-tb = json.load(open(A / "tables.json"))
-vw = json.load(open(A / "views.json"))
+pc = json.load(open(NUM / "final_per_class.json"))
+tb = json.load(open(NUM / "tables.json"))
+vw = json.load(open(NUM / "views.json"))
 
 
 def p(x):
@@ -1556,7 +1558,7 @@ sub["ENTRUPY_OURS"] = (f"{100 * min(vals):.1f}--{100 * max(vals):.1f}\\% per cla
                        f"phone not used for training")
 
 # ---------------------------------------------------------------- extended tables (from assets/ext.json)
-ext = json.load(open(A / "ext.json"))
+ext = json.load(open(NUM / "ext.json"))
 ZO = {"adidas": ["2x", "5x"], "jockey": ["3x", "6x", "10x"]}
 rows, tot = [], {"real": 0, "fake": 0}
 for b in ("adidas", "jockey"):
