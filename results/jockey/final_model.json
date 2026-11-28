@@ -1,0 +1,210 @@
+{
+  "brand": "jockey",
+  "probe": "dinov2_l__raw:ms",
+  "finetune": "vit_s16",
+  "dev_oof": {
+    "probe": {
+      "n": 2957,
+      "acc": 0.993912749408184,
+      "bal_acc": 0.993858316362721,
+      "precision": 0.9914191419141914,
+      "recall": 0.9966821499668215,
+      "f1": 0.9940436796823295,
+      "auc": 0.9998448619087934,
+      "tn": 1437,
+      "fp": 13,
+      "fn": 5,
+      "tp": 1502
+    },
+    "finetune": {
+      "n": 2957,
+      "acc": 0.9800473452823808,
+      "bal_acc": 0.9802681738095783,
+      "precision": 0.9918478260869565,
+      "recall": 0.9688122096881221,
+      "f1": 0.9801946962067808,
+      "auc": 0.9956938882914217,
+      "tn": 1438,
+      "fp": 12,
+      "fn": 47,
+      "tp": 1460
+    },
+    "ensemble": {
+      "n": 2957,
+      "acc": 0.9851200541088941,
+      "bal_acc": 0.9852971191909022,
+      "precision": 0.9945909398242055,
+      "recall": 0.9761114797611148,
+      "f1": 0.985264567983925,
+      "auc": 0.9996883509141249,
+      "tn": 1442,
+      "fp": 8,
+      "fn": 36,
+      "tp": 1471
+    }
+  },
+  "choice": "probe",
+  "rule": "highest development out-of-fold balanced accuracy (ties: AUC); test not used",
+  "test": {
+    "probe": {
+      "n": 736,
+      "acc": 1.0,
+      "bal_acc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": 1.0,
+      "tn": 360,
+      "fp": 0,
+      "fn": 0,
+      "tp": 376,
+      "bal_acc_ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "acc_ci": [
+        0.9959239130434783,
+        1.0
+      ],
+      "ci_method": "rule of three (zero errors)",
+      "bal_acc_raghav": 1.0,
+      "acc_raghav": 1.0,
+      "bal_acc_shashwat": 1.0,
+      "acc_shashwat": 1.0,
+      "bal_acc_10x": 1.0,
+      "acc_10x": 1.0,
+      "bal_acc_3x": 1.0,
+      "acc_3x": 1.0,
+      "bal_acc_6x": 1.0,
+      "acc_6x": 1.0
+    },
+    "finetune": {
+      "n": 736,
+      "acc": 0.9904891304347826,
+      "bal_acc": 0.9906914893617021,
+      "precision": 1.0,
+      "recall": 0.9813829787234043,
+      "f1": 0.9906040268456375,
+      "auc": 0.999963061465721,
+      "tn": 360,
+      "fp": 0,
+      "fn": 7,
+      "tp": 369,
+      "bal_acc_ci": [
+        0.9753045808966861,
+        1.0
+      ],
+      "acc_ci": [
+        0.9754496942897697,
+        1.0
+      ],
+      "ci_method": "class-stratified cluster bootstrap over temporal blocks (1000 resamples)",
+      "bal_acc_raghav": 0.9824999999999999,
+      "acc_raghav": 0.9825,
+      "bal_acc_shashwat": 1.0,
+      "acc_shashwat": 1.0,
+      "bal_acc_10x": 1.0,
+      "acc_10x": 1.0,
+      "bal_acc_3x": 1.0,
+      "acc_3x": 1.0,
+      "bal_acc_6x": 0.9675925925925926,
+      "acc_6x": 0.9675925925925926
+    },
+    "finetune_tta": {
+      "n": 736,
+      "acc": 0.9877717391304348,
+      "bal_acc": 0.988031914893617,
+      "precision": 1.0,
+      "recall": 0.976063829787234,
+      "f1": 0.9878869448183042,
+      "auc": 0.9998965721040189,
+      "tn": 360,
+      "fp": 0,
+      "fn": 9,
+      "tp": 367,
+      "bal_acc_ci": [
+        0.9688904089861751,
+        1.0
+      ],
+      "acc_ci": [
+        0.9689791535721768,
+        1.0
+      ],
+      "ci_method": "class-stratified cluster bootstrap over temporal blocks (1000 resamples)",
+      "bal_acc_raghav": 0.9775,
+      "acc_raghav": 0.9775,
+      "bal_acc_shashwat": 1.0,
+      "acc_shashwat": 1.0,
+      "bal_acc_10x": 1.0,
+      "acc_10x": 1.0,
+      "bal_acc_3x": 1.0,
+      "acc_3x": 1.0,
+      "bal_acc_6x": 0.9583333333333333,
+      "acc_6x": 0.9583333333333334
+    },
+    "ensemble": {
+      "n": 736,
+      "acc": 0.9918478260869565,
+      "bal_acc": 0.9920212765957447,
+      "precision": 1.0,
+      "recall": 0.9840425531914894,
+      "f1": 0.9919571045576407,
+      "auc": 1.0,
+      "tn": 360,
+      "fp": 0,
+      "fn": 6,
+      "tp": 370,
+      "bal_acc_ci": [
+        0.97926027265745,
+        1.0
+      ],
+      "acc_ci": [
+        0.9793194357147846,
+        1.0
+      ],
+      "ci_method": "class-stratified cluster bootstrap over temporal blocks (1000 resamples)",
+      "bal_acc_raghav": 0.985,
+      "acc_raghav": 0.985,
+      "bal_acc_shashwat": 1.0,
+      "acc_shashwat": 1.0,
+      "bal_acc_10x": 1.0,
+      "acc_10x": 1.0,
+      "bal_acc_3x": 1.0,
+      "acc_3x": 1.0,
+      "bal_acc_6x": 0.9722222222222222,
+      "acc_6x": 0.9722222222222222
+    }
+  },
+  "final": {
+    "n": 736,
+    "acc": 1.0,
+    "bal_acc": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn": 360,
+    "fp": 0,
+    "fn": 0,
+    "tp": 376,
+    "bal_acc_ci": [
+      0.9916666666666667,
+      1.0
+    ],
+    "acc_ci": [
+      0.9959239130434783,
+      1.0
+    ],
+    "ci_method": "rule of three (zero errors)",
+    "bal_acc_raghav": 1.0,
+    "acc_raghav": 1.0,
+    "bal_acc_shashwat": 1.0,
+    "acc_shashwat": 1.0,
+    "bal_acc_10x": 1.0,
+    "acc_10x": 1.0,
+    "bal_acc_3x": 1.0,
+    "acc_3x": 1.0,
+    "bal_acc_6x": 1.0,
+    "acc_6x": 1.0
+  }
+}
