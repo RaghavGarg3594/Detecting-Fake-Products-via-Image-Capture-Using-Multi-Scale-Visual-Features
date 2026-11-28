@@ -15,8 +15,10 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RES = ROOT / "results"
-A = HERE / "assets"
+A = HERE.parent / "figures"
+NUM = ROOT / "results" / "report_numbers"
 A.mkdir(exist_ok=True)
+NUM.mkdir(exist_ok=True)
 
 INK, INK2, REAL, FAKE = "#111111", "#444444", "#2a78d6", "#eb6834"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["CMU Serif", "DejaVu Serif"], "font.size": 10,
@@ -64,7 +66,7 @@ def final_numbers():
         d = d.assign(ok=((d.p >= 0.5).astype(int) == d.y))
         out[b] = {z: {lab: {"acc": float(d[(d.zoom == z) & (d.label == lab)].ok.mean()),
                             "n": int(((d.zoom == z) & (d.label == lab)).sum())} for lab in ("real", "fake")} for z in zs}
-    json.dump(out, open(A / "final_per_class.json", "w"), indent=2)
+    json.dump(out, open(NUM / "final_per_class.json", "w"), indent=2)
     return out
 
 
@@ -109,7 +111,7 @@ def views_figure():
     ax.legend(frameon=False, fontsize=8.5, loc="upper left")
     fig.savefig(A / "views.png")
     plt.close(fig)
-    json.dump(vals, open(A / "views.json", "w"), indent=2)
+    json.dump(vals, open(NUM / "views.json", "w"), indent=2)
 
 
 def tables():
@@ -126,7 +128,7 @@ def tables():
         fs = pd.read_csv(RES / b / "finetune_summary.csv")
         fs = fs[(fs.person == "both") & (fs.variant == "raw") & (fs.seed == 0) & (fs.zooms == "all")]
         t[f"{b}_ft"] = {r.arch: {"val": 100 * r.val_bal_acc, "params": r.params_M} for r in fs.itertuples()}
-    json.dump(t, open(A / "tables.json", "w"), indent=2)
+    json.dump(t, open(NUM / "tables.json", "w"), indent=2)
     return t
 
 

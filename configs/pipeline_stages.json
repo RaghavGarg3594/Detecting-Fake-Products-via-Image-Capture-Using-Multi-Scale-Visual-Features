@@ -408,13 +408,6 @@
   ]
  },
  {
-  "name": "timing",
-  "cmd": [
-   "-m",
-   "src.fakeprod.timing"
-  ]
- },
- {
   "name": "independent_eval",
   "cmd": [
    "-m",
@@ -430,13 +423,6 @@
    "src.fakeprod.collect",
    "adidas",
    "jockey"
-  ]
- },
- {
-  "name": "fig_results",
-  "cmd": [
-   "-m",
-   "src.fakeprod.fig_results"
   ]
  }
 ]

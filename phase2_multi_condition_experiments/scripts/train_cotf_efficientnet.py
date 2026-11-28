@@ -27,7 +27,8 @@ NUM_CLASSES  = 3
 CLASS_NAMES  = ["new", "mid", "old"]
 CLASS_TO_IDX = {n: i for i, n in enumerate(CLASS_NAMES)}
 
-SPLITS_DIR = PROJECT_ROOT / "data" / "v2_splits"
+PHASE1_ROOT = PROJECT_ROOT.parent / "phase1_biscuit_microstructure"
+SPLITS_DIR = PHASE1_ROOT / "data" / "v2_splits"
 MODELS_DIR = PROJECT_ROOT / "models" / "illumination_robust"
 OUT_DIR    = PROJECT_ROOT / "results" / "illumination_robust"
 COTF_CACHE = PROJECT_ROOT / "data" / "cached_cotf_512"
@@ -93,7 +94,7 @@ def train_efficientnet(train_df, val_df, epochs=12):
     val_loader   = DataLoader(val_ds,   batch_size=16, shuffle=False, num_workers=0)
 
     model = timm.create_model("efficientnet_b3", pretrained=False, num_classes=NUM_CLASSES)
-    base_pth = PROJECT_ROOT / "models" / "v2" / "efficientnet_b3_300_best.pth"
+    base_pth = PHASE1_ROOT / "models" / "v2" / "efficientnet_b3_300_best.pth"
     ckpt = torch.load(base_pth, map_location=DEVICE, weights_only=False)
     state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
     model.load_state_dict(state)

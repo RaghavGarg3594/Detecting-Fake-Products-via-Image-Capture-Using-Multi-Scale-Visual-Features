@@ -18,7 +18,11 @@ try {
  $d = $w.Documents.Open($Docx, $false, $false)
  $ps = $d.Sections(1).PageSetup; $textW = $ps.PageWidth - $ps.LeftMargin - $ps.RightMargin
 
- function FindPara([string]$re, [int]$from) { for ($i=$from; $i -le $d.Paragraphs.Count; $i++) { if ((Norm $d.Paragraphs($i).Range.Text) -match $re) { return $i } }; return -1 }
+ # paragraph texts are read once per snapshot (indexing Paragraphs(i) is slow in large documents)
+ function Snap { $script:P = [System.Collections.ArrayList]@($null); $script:T = [System.Collections.ArrayList]@($null)
+   foreach ($q in $d.Paragraphs) { [void]$script:T.Add((Norm $q.Range.Text)) } }
+ function FindPara([string]$re, [int]$from) { for ($i=[Math]::Max(1,$from); $i -lt $script:T.Count; $i++) { if ($script:T[$i] -match $re) { return $i } }; return -1 }
+ function Para([int]$i) { $d.Paragraphs.Item($i) }
  function PageOf($r) { $n = $r.Information(1); if ($r.Sections(1).Index -eq 1) { Roman $n } else { "$n" } }
 
  # page breaks + keep figures with captions
@@ -28,11 +32,12 @@ try {
   if ($t -match '^Figure \d+\.\d+:') { $prev = $p.Previous(1); if ($prev) { $prev.KeepWithNext = -1; $prev.Range.ParagraphFormat.KeepTogether = -1 } }
  }
 
+ Snap
  # the certificate logo sits just before the "Certificate" heading: start the page at the logo
  $iCert = FindPara '^Certificate$' 1
  for ($j = $iCert - 1; $j -gt 1; $j--) {
-  $pp = $d.Paragraphs($j)
-  if ($pp.Range.InlineShapes.Count -gt 0) { $d.Paragraphs($iCert).PageBreakBefore = 0; $pp.PageBreakBefore = -1; break }
+  $pp = Para $j
+  if ($pp.Range.InlineShapes.Count -gt 0) { (Para $iCert).PageBreakBefore = 0; $pp.PageBreakBefore = -1; break }
   if ((Norm $pp.Range.Text)) { break }
  }
  # title page: restore the line breaks lost in conversion
@@ -41,17 +46,18 @@ try {
   $null = $f.Execute($pair[0], $true, $false, $false, $false, $false, $true, 0, $false, $pair[1], 1)
  }
 
+ Snap
  # locate list blocks
  $iC = FindPara '^Contents$' 1; $iT = FindPara '^List of Tables$' ($iC+1); $iF = FindPara '^List of Figures$' ($iT+1); $iA = FindPara '^List of Abbreviations$' ($iF+1)
  $iBody = FindPara '^Chapter 1$' ($iA+1)
  if ($iC -lt 0 -or $iT -lt 0 -or $iF -lt 0 -or $iA -lt 0 -or $iBody -lt 0) { throw "list headings not found" }
 
  # captions (text after 'Table x.y: ')
- $caps = @(); for ($i=$iBody; $i -le $d.Paragraphs.Count; $i++) { $t = Norm $d.Paragraphs($i).Range.Text; if ($t -match '^(Table|Figure) (\d+\.\d+): (.*)$') { $caps += ,@($matches[1], $matches[2], $matches[3], $i) } }
+ $caps = @(); for ($i=$iBody; $i -lt $script:T.Count; $i++) { $t = $script:T[$i]; if ($t -match '^(Table|Figure) (\d+\.\d+): (.*)$') { $caps += ,@($matches[1], $matches[2], $matches[3], $i) } }
 
  # replace the three list blocks (bottom-up so indices stay valid); placeholder text first, numbers filled later
  function Rebuild([int]$hIdx, [int]$nextIdx, [string[]]$lines) {
-  $r = $d.Range($d.Paragraphs($hIdx+1).Range.Start, $d.Paragraphs($nextIdx).Range.Start - 0)
+  $r = $d.Range((Para ($hIdx+1)).Range.Start, (Para $nextIdx).Range.Start - 0)
   $r.Text = ($lines -join "`r") + "`r"
  }
  $figLines = @(); $tabLines = @()
@@ -65,11 +71,12 @@ try {
  Rebuild $iC $iT $tocLines
 
  # format the rebuilt entries
+ Snap
  $iC = FindPara '^Contents$' 1; $iT = FindPara '^List of Tables$' ($iC+1); $iF = FindPara '^List of Figures$' ($iT+1); $iA = FindPara '^List of Abbreviations$' ($iF+1)
  $entries = @()
  foreach ($blk in @(@($iC,$iT,'toc'),@($iT,$iF,'lot'),@($iF,$iA,'lof'))) {
   for ($i=$blk[0]+1; $i -lt $blk[1]; $i++) {
-   $p = $d.Paragraphs($i); $t = $p.Range.Text -replace '[\r\a]',''
+   $p = Para $i; $t = $p.Range.Text -replace '[\r\a]',''
    if (-not $t.Trim()) { continue }
    $p.Range.Font.Name = 'Calibri'; $p.Range.Font.Size = 11; $p.Range.Font.Bold = 0
    $p.PageBreakBefore = 0; $p.KeepWithNext = 0; $p.SpaceBefore = 0; $p.SpaceAfter = 3; $p.LineSpacingRule = 0
@@ -90,10 +97,11 @@ try {
  # fill page numbers from the layout (twice: the list lengths can shift front-matter pages)
  for ($pass=0; $pass -lt 2; $pass++) {
   $d.Repaginate()
+  Snap
   $iBody = FindPara '^Chapter 1$' 1
   $cursor = $iBody
   foreach ($e in $entries) {
-   $p = $d.Paragraphs($e[0]); $parts = $e[2]; $target = $null
+   $p = Para $e[0]; $parts = $e[2]; $target = $null
    if ($e[1] -eq 'toc') {
     $title = $parts[$parts.Count-2]
     if ($parts.Count -eq 2) { $target = FindPara ('^' + [regex]::Escape($title) + '$') 1 }
@@ -108,7 +116,7 @@ try {
     $target = FindPara ('^' + $kind + ' ' + [regex]::Escape($parts[0]) + ':') $iBody
    }
    if ($target -lt 0) { throw "not found: $($parts -join ' | ')" }
-   $pg = PageOf $d.Paragraphs($target).Range
+   $pg = PageOf (Para $target).Range
    $r = $p.Range; $txt = $r.Text; $k = $txt.LastIndexOf("`t")
    $nr = $d.Range($r.Start + $k + 1, $r.End - 1); $nr.Text = $pg
   }

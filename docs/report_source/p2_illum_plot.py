@@ -121,5 +121,6 @@ ax3.annotate("+11.1 pp", xy=(1 + w/2, 92.7), xytext=(1 + w/2, 98.0),
 ax3.legend(loc="lower right", framealpha=0.9, fontsize=9.5)
 
 plt.tight_layout()
-fig.savefig("FakeProductDetection/report/final/assets/p2_illum.png", dpi=300, bbox_inches="tight")
+from pathlib import Path
+fig.savefig(Path(__file__).resolve().parent.parent / "figures" / "p2_illum.png", dpi=300, bbox_inches="tight")
 print("✓ Saved chart to FakeProductDetection/report/final/assets/p2_illum.png")

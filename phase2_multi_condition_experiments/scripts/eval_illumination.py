@@ -35,8 +35,9 @@ NUM_CLASSES  = 3
 CLASS_NAMES  = ["new", "mid", "old"]
 CLASS_TO_IDX = {n: i for i, n in enumerate(CLASS_NAMES)}
 
-SPLITS_DIR  = PROJECT_ROOT / "data" / "v2_splits"
-MODELS_DIR  = PROJECT_ROOT / "models" / "v2"
+PHASE1_ROOT = PROJECT_ROOT.parent / "phase1_biscuit_microstructure"
+SPLITS_DIR  = PHASE1_ROOT / "data" / "v2_splits"
+MODELS_DIR  = PHASE1_ROOT / "models" / "v2"
 OUT_DIR     = PROJECT_ROOT / "results" / "illumination_robust"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

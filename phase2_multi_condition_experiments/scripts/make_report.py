@@ -14,10 +14,8 @@ from docx.oxml.ns import nsdecls, qn
 
 # ── Paths ──────────────────────────────────────────────────────────────────
 SCRIPT = os.path.abspath(os.path.dirname(__file__))
-FIGS   = os.path.join(SCRIPT, "report_figures")
-OUT    = os.path.join(SCRIPT, "Image_Recognition_Experimental_Results_Comparison.docx")
-ROOT   = os.path.join(os.path.dirname(SCRIPT),
-                       "Image_Recognition_Experimental_Results_Comparison.docx")
+FIGS   = os.path.join(os.path.dirname(SCRIPT), "results", "report_figures")
+OUT    = os.path.join(os.path.dirname(SCRIPT), "results", "image_recognition_experimental_results_comparison.docx")
 
 # ── Colour palette ─────────────────────────────────────────────────────────
 NAVY    = "1A3A5C"; RGB_NAVY    = RGBColor(26, 58, 92)
@@ -750,9 +748,7 @@ def build():
 
     # ── Save ────────────────────────────────────────────────────────────────
     doc.save(OUT)
-    doc.save(ROOT)
     print(f"  ✓  Saved → {OUT}")
-    print(f"  ✓  Saved → {ROOT}")
 
 
 if __name__ == "__main__":

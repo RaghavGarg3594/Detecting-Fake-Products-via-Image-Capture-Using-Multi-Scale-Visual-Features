@@ -59,7 +59,8 @@ from tqdm import tqdm
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-SPLITS_DIR   = PROJECT_ROOT / "data" / "v2_splits"
+PHASE1_ROOT  = PROJECT_ROOT.parent / "phase1_biscuit_microstructure"
+SPLITS_DIR   = PHASE1_ROOT / "data" / "v2_splits"
 RESULTS_DIR  = PROJECT_ROOT / "results" / "illumination_robust"
 MODELS_DIR   = PROJECT_ROOT / "models"  / "illumination_robust"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)

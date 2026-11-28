@@ -17,12 +17,14 @@ from sklearn.metrics import roc_auc_score, roc_curve  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROJ = ROOT.parent
+PHASE1 = ROOT / "phase1_biscuit_microstructure" / "results"
+PHASE2 = ROOT / "phase2_multi_condition_experiments" / "results"
 sys.path.insert(0, str(ROOT))
 from src.fakeprod.common import SCALES, apply_variant, crop_boxes, load_cached  # noqa: E402
 
 RES = ROOT / "results"
-A = HERE / "assets"
+A = HERE.parent / "figures"
+NUM = ROOT / "results" / "report_numbers"
 INK, INK2, REAL, FAKE, GREEN = "#111111", "#444444", "#2a78d6", "#eb6834", "#1b9e6e"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["CMU Serif", "DejaVu Serif"], "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#bbbbbb",
@@ -303,7 +305,7 @@ def robustness():
 
 
 def phase12():
-    v2 = PROJ / "results" / "v2"
+    v2 = PHASE1 / "v2"
     r = json.load(open(v2 / "convnext_tiny_224" / "results.json"))
     OUT["p1_hyper"] = r["hyperparameters"]
     OUT["p1_conv"] = {"best_epoch": r["best_epoch"], "total_epochs": r["total_epochs"], "per_class": r["test_metrics"]["per_class"],
@@ -315,17 +317,15 @@ def phase12():
                                "bs": x["hyperparameters"]["batch_size"], "acc": 100 * x["test_metrics"]["accuracy"],
                                "f1": 100 * x["test_metrics"]["f1"]}
     OUT["p1_glcm"] = json.load(open(v2 / "glcm" / "glcm_results.json"))
-    rt = pd.read_csv(PROJ / "results" / "random_test_results" / "random_test_results.csv")
+    rt = pd.read_csv(PHASE1 / "random_test_results" / "random_test_results.csv")
     OUT["p1_random"] = rt.to_dict(orient="records")
     shutil.copy(v2 / "convnext_tiny_224" / "training_curves.png", A / "p1_curves.png")
-    shutil.copy(v2 / "convnext_tiny_224" / "confusion_matrix.png", A / "p1_confusion.png")
-    rf = PROJ / "results" / "report_figures"
-    for s, t in (("chartG_heatmap.png", "p2_heatmap.png"), ("chartD_overall.png", "p2_overall.png"), ("chartE_diff.png", "p2_diff.png"),
+    rf = PHASE2 / "report_figures"
+    for s, t in (("chartE_diff.png", "p2_diff.png"),
                  ("chart5_lighting_and_blur.png", "p2_light_blur.png")):
         shutil.copy(rf / s, A / t)
     # p2_illum.png is drawn by p2_illum_plot.py (same values as the Phase 2 study, without photo counts in the titles)
-    shutil.copy(ROOT / "figures" / "adidas" / "gradcam_deit_s_both_test.png", A / "gradcam_adidas.png")
-    shutil.copy(ROOT / "figures" / "jockey" / "gradcam_vit_s16_both_test.png", A / "gradcam_jockey.png")
+    # gradcam_adidas.png / gradcam_jockey.png were produced by src.fakeprod.explain (Grad-CAM) and are kept in docs/figures
 
 
 if __name__ == "__main__":
@@ -338,5 +338,5 @@ if __name__ == "__main__":
     examples()
     robustness()
     phase12()
-    json.dump(OUT, open(A / "ext.json", "w"), indent=1, default=float)
+    json.dump(OUT, open(NUM / "ext.json", "w"), indent=1, default=float)
     print(json.dumps({k: OUT[k] for k in ("counts", "encoders", "reg", "metrics", "robust_n", "ft_epochs")}, indent=1, default=float))

@@ -11,7 +11,7 @@ import matplotlib.patches as mpatches
 from matplotlib.gridspec import GridSpec
 from matplotlib import rcParams
 
-FIGURES_DIR = os.path.join(os.path.dirname(__file__), "report_figures")
+FIGURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "report_figures")
 os.makedirs(FIGURES_DIR, exist_ok=True)
 
 # ── Palette ────────────────────────────────────────────────────────────────
