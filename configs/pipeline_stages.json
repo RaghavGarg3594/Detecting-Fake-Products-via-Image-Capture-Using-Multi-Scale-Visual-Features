@@ -1,0 +1,442 @@
+[
+ {
+  "name": "features_norm",
+  "cmd": [
+   "-m",
+   "src.fakeprod.features",
+   "--variant",
+   "norm",
+   "--backbones",
+   "dinov2_s,dinov2_b,dinov2_l,clip_b16,convnext_t",
+   "--bs",
+   "8"
+  ]
+ },
+ {
+  "name": "features_gray",
+  "cmd": [
+   "-m",
+   "src.fakeprod.features",
+   "--variant",
+   "gray",
+   "--backbones",
+   "dinov2_s,dinov2_b,dinov2_l,clip_b16,convnext_t",
+   "--bs",
+   "8"
+  ]
+ },
+ {
+  "name": "variants_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "adidas",
+   "--stage",
+   "variants",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_l__raw:ms,dinov2_l__raw:global,dinov2_s__raw:global,clip_b16__raw:global,convnext_t__raw:ms"
+  ]
+ },
+ {
+  "name": "variants_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.exp_frozen",
+   "--brand",
+   "jockey",
+   "--stage",
+   "variants",
+   "--feats",
+   "dinov2_b__raw:global,dinov2_b__raw:ms,dinov2_l__raw:ms,dinov2_s__raw:ms,convnext_t__raw:ms,clip_b16__raw:global"
+  ]
+ },
+ {
+  "name": "ft_sweep_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "adidas"
+  ]
+ },
+ {
+  "name": "ft_sweep_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "jockey"
+  ]
+ },
+ {
+  "name": "ftboth_cv_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "jockey",
+   "--persons",
+   "both",
+   "--archs",
+   "vit_s16",
+   "--cv",
+   "--seeds",
+   "0"
+  ]
+ },
+ {
+  "name": "collect_ft",
+  "cmd": [
+   "-m",
+   "src.fakeprod.collect",
+   "adidas",
+   "jockey"
+  ]
+ },
+ {
+  "name": "finalize",
+  "cmd": [
+   "-m",
+   "src.fakeprod.finalize"
+  ]
+ },
+ {
+  "name": "ftcv_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "adidas",
+   "--archs",
+   "effnet_b0",
+   "--cv",
+   "--seeds",
+   "0"
+  ]
+ },
+ {
+  "name": "ftseeds_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "adidas",
+   "--archs",
+   "effnet_b0",
+   "--seeds",
+   "1,2"
+  ]
+ },
+ {
+  "name": "ftnorm_adidas",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "adidas",
+   "--archs",
+   "effnet_b0",
+   "--variants",
+   "norm"
+  ]
+ },
+ {
+  "name": "robust_probe_adidas_raghav",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "probe",
+   "--ckpt",
+   "models/adidas/probe_dinov2_l__raw_mid_raghav.npz",
+   "--brand",
+   "adidas",
+   "--person",
+   "raghav",
+   "--name",
+   "probe_raghav"
+  ]
+ },
+ {
+  "name": "robust_ft_adidas_raghav",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "finetune",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_raghav_all_bce_s0.pth",
+   "--brand",
+   "adidas",
+   "--person",
+   "raghav",
+   "--name",
+   "ft_effnet_b0_raghav"
+  ]
+ },
+ {
+  "name": "gradcam_adidas_raghav_test",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "adidas",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_raghav_all_bce_s0.pth",
+   "--preds",
+   "results/adidas/finetune/preds__effnet_b0_224_raw_raghav_all_bce_s0.csv",
+   "--eval",
+   "test"
+  ]
+ },
+ {
+  "name": "gradcam_adidas_raghav_external",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "adidas",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_raghav_all_bce_s0.pth",
+   "--preds",
+   "results/adidas/finetune/preds__effnet_b0_224_raw_raghav_all_bce_s0.csv",
+   "--eval",
+   "external"
+  ]
+ },
+ {
+  "name": "robust_probe_adidas_shashwat",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "probe",
+   "--ckpt",
+   "models/adidas/probe_dinov2_l__raw_mid_shashwat.npz",
+   "--brand",
+   "adidas",
+   "--person",
+   "shashwat",
+   "--name",
+   "probe_shashwat"
+  ]
+ },
+ {
+  "name": "robust_ft_adidas_shashwat",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "finetune",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_shashwat_all_bce_s0.pth",
+   "--brand",
+   "adidas",
+   "--person",
+   "shashwat",
+   "--name",
+   "ft_effnet_b0_shashwat"
+  ]
+ },
+ {
+  "name": "gradcam_adidas_shashwat_test",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "adidas",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_shashwat_all_bce_s0.pth",
+   "--preds",
+   "results/adidas/finetune/preds__effnet_b0_224_raw_shashwat_all_bce_s0.csv",
+   "--eval",
+   "test"
+  ]
+ },
+ {
+  "name": "gradcam_adidas_shashwat_external",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "adidas",
+   "--ckpt",
+   "models/adidas/effnet_b0_224_raw_shashwat_all_bce_s0.pth",
+   "--preds",
+   "results/adidas/finetune/preds__effnet_b0_224_raw_shashwat_all_bce_s0.csv",
+   "--eval",
+   "external"
+  ]
+ },
+ {
+  "name": "ftcv_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "jockey",
+   "--archs",
+   "vit_s16",
+   "--cv",
+   "--seeds",
+   "0"
+  ]
+ },
+ {
+  "name": "ftseeds_jockey",
+  "cmd": [
+   "-m",
+   "src.fakeprod.sweep",
+   "--brand",
+   "jockey",
+   "--archs",
+   "vit_s16",
+   "--seeds",
+   "1,2"
+  ]
+ },
+ {
+  "name": "robust_probe_jockey_raghav",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "probe",
+   "--ckpt",
+   "models/jockey/probe_dinov2_b__raw_gl_raghav.npz",
+   "--brand",
+   "jockey",
+   "--person",
+   "raghav",
+   "--name",
+   "probe_raghav"
+  ]
+ },
+ {
+  "name": "robust_ft_jockey_raghav",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "finetune",
+   "--ckpt",
+   "models/jockey/vit_s16_224_raw_raghav_all_bce_s0.pth",
+   "--brand",
+   "jockey",
+   "--person",
+   "raghav",
+   "--name",
+   "ft_vit_s16_raghav"
+  ]
+ },
+ {
+  "name": "gradcam_jockey_raghav_test",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "jockey",
+   "--ckpt",
+   "models/jockey/densenet121_224_raw_raghav_all_bce_s0.pth",
+   "--preds",
+   "results/jockey/finetune/preds__densenet121_224_raw_raghav_all_bce_s0.csv",
+   "--eval",
+   "test"
+  ]
+ },
+ {
+  "name": "gradcam_jockey_raghav_external",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "jockey",
+   "--ckpt",
+   "models/jockey/densenet121_224_raw_raghav_all_bce_s0.pth",
+   "--preds",
+   "results/jockey/finetune/preds__densenet121_224_raw_raghav_all_bce_s0.csv",
+   "--eval",
+   "external"
+  ]
+ },
+ {
+  "name": "robust_ft_jockey_shashwat",
+  "cmd": [
+   "-m",
+   "src.fakeprod.robustness",
+   "--kind",
+   "finetune",
+   "--ckpt",
+   "models/jockey/vit_s16_224_raw_shashwat_all_bce_s0.pth",
+   "--brand",
+   "jockey",
+   "--person",
+   "shashwat",
+   "--name",
+   "ft_vit_s16_shashwat"
+  ]
+ },
+ {
+  "name": "gradcam_jockey_shashwat_test",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "jockey",
+   "--ckpt",
+   "models/jockey/densenet121_224_raw_shashwat_all_bce_s0.pth",
+   "--preds",
+   "results/jockey/finetune/preds__densenet121_224_raw_shashwat_all_bce_s0.csv",
+   "--eval",
+   "test"
+  ]
+ },
+ {
+  "name": "gradcam_jockey_shashwat_external",
+  "cmd": [
+   "-m",
+   "src.fakeprod.explain",
+   "--brand",
+   "jockey",
+   "--ckpt",
+   "models/jockey/densenet121_224_raw_shashwat_all_bce_s0.pth",
+   "--preds",
+   "results/jockey/finetune/preds__densenet121_224_raw_shashwat_all_bce_s0.csv",
+   "--eval",
+   "external"
+  ]
+ },
+ {
+  "name": "timing",
+  "cmd": [
+   "-m",
+   "src.fakeprod.timing"
+  ]
+ },
+ {
+  "name": "independent_eval",
+  "cmd": [
+   "-m",
+   "src.evaluate_independent",
+   "--manifest",
+   "results/finalists.json"
+  ]
+ },
+ {
+  "name": "collect_ft_final",
+  "cmd": [
+   "-m",
+   "src.fakeprod.collect",
+   "adidas",
+   "jockey"
+  ]
+ },
+ {
+  "name": "fig_results",
+  "cmd": [
+   "-m",
+   "src.fakeprod.fig_results"
+  ]
+ }
+]
