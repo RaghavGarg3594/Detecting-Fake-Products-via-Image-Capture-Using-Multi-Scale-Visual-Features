@@ -1,0 +1,20 @@
+{
+  "brand": "jockey",
+  "person": "both",
+  "arch": "vit_s16",
+  "size": 224,
+  "variant": "raw",
+  "seed": 2,
+  "epochs": 12,
+  "lr": 0.0001,
+  "bs": 32,
+  "loss": "bce",
+  "zooms": "all",
+  "cv": false,
+  "tag": "",
+  "timm_id": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+  "latency_ms": 20.104379653930664,
+  "params_M": 21.666049,
+  "train_secs": 1163.9635412693024,
+  "ckpt": "models\\jockey\\vit_s16_224_raw_both_all_bce_s2.pth"
+}
