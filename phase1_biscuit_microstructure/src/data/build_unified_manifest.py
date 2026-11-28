@@ -34,8 +34,8 @@ import cv2
 
 #  Configuration 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-OLD_PHOTOS_DIR = PROJECT_ROOT / "photos raghav"
-NEW_PHOTOS_DIR = PROJECT_ROOT / "new set of photos" / "Photos"
+OLD_PHOTOS_DIR = PROJECT_ROOT.parent / "data" / "raw" / "phase1_biscuits" / "set1_sep2026"
+NEW_PHOTOS_DIR = PROJECT_ROOT.parent / "data" / "raw" / "phase1_biscuits" / "set2_oct2026"
 MANIFEST_PATH = PROJECT_ROOT / "data" / "unified_manifest.csv"
 SPLITS_DIR = PROJECT_ROOT / "data" / "v2_splits"
 

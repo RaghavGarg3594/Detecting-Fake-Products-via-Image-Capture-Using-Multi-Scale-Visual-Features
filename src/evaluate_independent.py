@@ -29,7 +29,7 @@ STD = np.array([0.229, 0.224, 0.225], np.float32)
 
 # ------------------------------------------------------------------ image reconstruction from RAW
 def raw_image(rel_path: str, long_side: int) -> Image.Image:
-    im = ImageOps.exif_transpose(Image.open(ROOT / "data" / "raw" / rel_path)).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(ROOT / "data" / "raw" / "phase3_phase4_socks" / rel_path)).convert("RGB")
     if im.height > im.width:
         im = im.rotate(90, expand=True)
     im = im.resize((round(im.width * 2048 / max(im.size)), round(im.height * 2048 / max(im.size))), Image.LANCZOS)

@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
-RAW = DATA / "raw"
+RAW = DATA / "raw" / "phase3_phase4_socks"   # Adidas and Jockey photographs of both phones
 CACHE = DATA / "cache2048"
 SPLITS = DATA / "splits.csv"
 RESULTS = ROOT / "results"

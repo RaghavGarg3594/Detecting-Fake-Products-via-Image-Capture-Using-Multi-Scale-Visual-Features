@@ -28,7 +28,7 @@ import pandas as pd
 from PIL import ExifTags, Image
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw"
+RAW = ROOT / "data" / "raw" / "phase3_phase4_socks"
 OUT = ROOT / "data" / "manifest_fakeprod.csv"
 STAT_LONG_SIDE = 1024
 

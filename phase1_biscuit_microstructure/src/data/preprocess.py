@@ -29,7 +29,7 @@ from tqdm import tqdm
 
 # ──── Configuration ────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-PHOTOS_SOURCE = PROJECT_ROOT / "photos raghav"
+PHOTOS_SOURCE = PROJECT_ROOT.parent / "data" / "raw" / "phase1_biscuits" / "set1_sep2026"
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 SPLITS_DIR = PROJECT_ROOT / "data" / "splits"
