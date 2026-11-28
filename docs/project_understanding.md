@@ -1,5 +1,9 @@
 # PROJECT_UNDERSTANDING.md
 
+> Note: folder names in this document are the names of the datasets as delivered. In the repository the photographs are
+> in `data/raw/phase1_biscuits/` (set1_sep2026 = "photos raghav", set2_oct2026 = "new set of photos") and
+> `data/raw/phase3_phase4_socks/` (raghav_cmf_phone1, shashwat_galaxy_s23).
+
 **Project:** Detecting Fake Products via Image Capture Using Multi-Scale Visual Features
 **Team:** Raghav Garg (2310110697), Shashwat Rajan (2510111019) | **Advisor:** Sumit Shekhar | **Panel:** 3
 **Written:** 27 Nov 2026 (Step 0, before any training; updated the same day with the team's answers, see §4.5). Every number below was measured with `src/fakeprod/inventory.py` → `data/manifest_fakeprod.csv` (4,851 rows, 53 columns) plus the analysis commands logged in `RESULTS_LOG.md`.
