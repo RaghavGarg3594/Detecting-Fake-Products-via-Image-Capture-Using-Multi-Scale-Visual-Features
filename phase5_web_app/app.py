@@ -1,7 +1,7 @@
 """Local web app: Real vs Fake detection for Adidas and Jockey socks from ordinary phone photographs.
 
 Run (from the repository root):
-    ..\\.venv\\Scripts\\streamlit run app\\app.py        ->  http://localhost:8501
+    streamlit run phase5_web_app/app.py        ->  http://localhost:8501
 """
 from __future__ import annotations
 
@@ -29,14 +29,16 @@ def get_model(brand: str) -> DeployModel:
 
 
 @st.cache_data
-def sample_images(brand: str, n: int = 6, seed: int = 0):
-    s = pd.read_csv(ROOT / "data" / "splits.csv")
-    s = s[~s.purged & (s.brand == brand) & (s.split == "test")]
-    pick = s.groupby(["label", "zoom"]).sample(1, random_state=seed)
-    return pick[["cache", "label", "zoom", "person"]].to_dict("records")
+def sample_images(brand: str):
+    """Sample photographs shipped with the repository: data/samples/<brand>/<label>_<zoom>.jpg"""
+    recs = []
+    for p in sorted((ROOT / "data" / "samples" / brand).glob("*.jpg")):
+        label, zoom = p.stem.split("_")
+        recs.append({"cache": str(p.relative_to(ROOT)), "label": label, "zoom": zoom})
+    return recs
 
 
-PER_CLASS = json.load(open(ROOT / "report" / "final" / "assets" / "final_per_class.json"))
+PER_CLASS = json.load(open(ROOT / "results" / "report_numbers" / "final_per_class.json"))
 
 st.title("Real vs Fake product detector")
 st.caption("Ordinary smartphone photographs analysed with multi-scale DINOv2 features. "
@@ -62,7 +64,7 @@ with st.sidebar:
                           f"Fake **{PER_CLASS[brand][z]['fake']['acc']:.1%}**\n" for z in m["zooms"]))
     st.caption(f"Tip: with a new phone, upload {AUTO_BATCH_MIN} or more photos (a mix of items) at once for the best result.")
 
-tab_up, tab_demo = st.tabs(["Upload photos", "Try held-out samples"])
+tab_up, tab_demo = st.tabs(["Upload photos", "Try sample photos"])
 
 
 def show_results(images, names, truths=None):
@@ -71,7 +73,7 @@ def show_results(images, names, truths=None):
     cols = st.columns(min(3, len(images)))
     for i, (im, nm, pf, hw) in enumerate(zip(images, names, p, how)):
         with cols[i % len(cols)]:
-            st.image(im, use_container_width=True, caption=nm)
+            st.image(im, width="stretch", caption=nm)
             verdict = "FAKE" if pf >= 0.5 else "REAL"
             conf = pf if pf >= 0.5 else 1 - pf
             colour = "#eb6834" if verdict == "FAKE" else "#2a78d6"
@@ -104,11 +106,11 @@ with tab_demo:
                 continue
             st.subheader(f"{z} zoom")
             ims = [Image.open(ROOT / r["cache"]) for r in rz]
-            p = [float(model.predict([im], zoom=z, domain=r["person"])[0]) for im, r in zip(ims, rz)]
+            p = [float(x) for x in model.predict_auto(ims, zoom=z)[0]]
             cols = st.columns(len(rz))
             for c, im, r, pf in zip(cols, ims, rz, p):
                 with c:
-                    st.image(im, use_container_width=True, caption=f"True label: {r['label'].upper()}")
+                    st.image(im, width="stretch", caption=f"True label: {r['label'].upper()}")
                     v = "FAKE" if pf >= 0.5 else "REAL"
                     st.markdown(f"**Prediction: {v}** (P(fake) = {pf:.3f}) - "
                                 f"{'correct' if v.lower() == r['label'] else 'WRONG'}")
