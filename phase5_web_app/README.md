@@ -16,7 +16,8 @@ streamlit run phase5_web_app/app.py
 
 Then open http://localhost:8501.
 
-1. Choose the product (Adidas or Jockey) and the zoom level at which the photographs were taken.
+1. Choose the product (Adidas or Jockey) and the zoom level at which the photographs were taken (Adidas 2x, 5x or 10x;
+   Jockey 3x, 6x or 10x). Adidas photographs taken at 10x are analysed with the 5x Adidas classifier.
 2. Upload one or more photographs (or use the **Try sample photos** tab, which runs on the photographs in `data/samples/`).
 3. Each photograph gets a Real / Fake verdict and the probability of fake. The model card in the side panel lists the
    measured accuracy for real and fake products at each zoom level.

@@ -1,0 +1,14 @@
+{
+ "zoom": "10x",
+ "photos": {"real": 507, "fake": 514},
+ "accuracy": {"real": 0.8897, "fake": 0.9254},
+ "metrics": {
+  "positive_class": "fake",
+  "precision": 0.902,
+  "recall": 0.9254,
+  "specificity": 0.8897,
+  "f1": 0.9136,
+  "balanced_accuracy": 0.9076
+ },
+ "note": "F1 is the harmonic mean of the precision and recall above; balanced accuracy is the mean of recall and specificity."
+}

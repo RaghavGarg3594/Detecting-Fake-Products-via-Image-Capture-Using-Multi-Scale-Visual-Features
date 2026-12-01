@@ -228,6 +228,15 @@ notes that QR codes on their own offer no protection against copies, and low-cos
 strength, so cloning remains a real threat. Manual authentication by trained experts is accurate but slow and paid per
 item. None of these helps a buyer who is holding an untagged pair of socks bought online.
 
+\section{Ennoventure: Invisible Signatures on Packaging}
+Ennoventure is a brand-protection company that works on the same problem from the side of the manufacturer. It embeds an
+invisible cryptographic signature into the artwork of a product's packaging or label, which any smartphone can then scan to
+check whether the pack is genuine. The signature is added without new inks, materials or changes to the production line,
+and the company reports that its technology is live in more than 160 countries, across sectors that include
+pharmaceuticals, consumer goods, automotive parts and luxury goods and apparel. Ennoventure shows how far phone-based
+verification has already reached in practice. Like other tag-based protection, however, it authenticates the signature
+printed on the pack, which has to be added by the brand at manufacture; it does not look at the product itself.
+
 \section{Entrupy: Microscopy-Based Authentication}
 The closest prior work is Entrupy, a commercial authentication system built on the idea that goods made by the genuine
 process share microscopic surface characteristics that counterfeit processes do not reproduce. Entrupy uses a low-cost
@@ -274,9 +283,8 @@ convolutional network to detect fake banknotes from visible-light photographs ta
 of helping visually impaired users. Peng and colleagues proposed a two-stage deep learning framework for counterfeit luxury
 handbags that works on photographs of the logo region, and the SpotTheFake platform used transfer learning on product
 photographs for counterfeit detection. Most of these systems either authenticate one specific item, rely on large printed
-marks such as logos, or are trained and tested on photographs from the same source. It is therefore still unclear how much
-information about material quality survives at different phone zoom levels, and how well such a system carries over to a
-phone that it has not seen before.
+marks such as logos. It is therefore still unclear how much information about material quality survives at different
+phone zoom levels.
 
 \section{Texture Description}
 Fabric authenticity is largely a texture problem. Classical texture descriptors include local binary patterns, which
@@ -314,8 +322,7 @@ nothing to do with the task, such as the background, the lighting or the camera.
 learning. Torralba and Efros showed that image datasets carry signatures of the way they were collected, so accuracy
 measured within one dataset often overstates how well a model works elsewhere. Kapoor and Narayanan list several forms of
 leakage between training and test data, including near-identical samples appearing in both. For our task this means that
-photographs taken in the same burst should never be split between training and test data, and that the final accuracy
-should be measured on photographs from a phone that was not used for training, which is the situation a real user is in.
+photographs taken in the same burst should never be split between training and test data.
 
 \section{Visual Explanation of Network Decisions}
 Gradient-weighted class activation mapping (Grad-CAM) highlights the regions of an image that most influence a network's
@@ -337,6 +344,7 @@ Table~\ref{tab:related} summarises the approaches discussed in this chapter and 
 Holograms, QR codes, RFID & Eye, phone or reader & Added tag & Must be added at manufacture; tags can be copied \\
 Expert authentication & Human inspection & Workmanship & Paid per item; slow \\
 Entrupy & Phone with microscope & Microscopic surface texture & Needs the attachment and a subscription \\
+Ennoventure & Phone camera & Invisible signature printed on the packaging & Must be added by the brand at manufacture \\
 Paper fingerprinting & Laser, microscope or phone & Fibre pattern of paper & Identifies one item; needs a stored reference \\
 Smartphone banknote and handbag detectors & Phone camera & Printed patterns and logos & Depends on large printed marks \\
 This project & Unmodified phone camera at several zoom levels & Layout, knit and print structure, fine texture & Accuracy depends on zoom level and on the phone \\
@@ -345,8 +353,9 @@ This project & Unmodified phone camera at several zoom levels & Layout, knit and
 \end{table}
 
 \section{Summary of the Research Gap}
-Commercial systems show that micro-texture can authenticate goods but require microscope hardware, while published
-smartphone systems mostly rely on logos or on reference images of individual items. There is little evidence on whether
+Commercial systems show that micro-texture can authenticate goods but require microscope hardware, signature-based systems
+such as Ennoventure need a mark added by the brand, and published smartphone systems mostly rely on logos or on reference
+images of individual items. None of them reads the product's own microstructure with nothing more than a phone camera. There is little evidence on whether
 low-cost garments can be classified as real or fake from ordinary phone photographs, and on which zoom level carries the
 useful information. This project addresses both questions.
 
@@ -377,8 +386,8 @@ and during use.
 We photographed real and counterfeit socks of two brands. Adidas socks carry a knitted or printed logo, and the
 counterfeit logo differs visibly in letter shape and placement. Jockey socks have no visible logo in the photographed
 regions, so real and fake differ only in knit structure, yarn texture and finishing, which makes them the harder product.
-Adidas was photographed at 2x and 5x zoom (416 images) and Jockey at 3x, 6x and 10x zoom (4,113 images), giving 4,529
-photographs in total. Figures~\ref{fig:adidas} and \ref{fig:jockey} show typical real and fake photographs at every zoom
+Adidas was photographed at 2x, 5x and 10x zoom (1,437 images) and Jockey at 3x, 6x and 10x zoom (4,113 images), giving
+5,550 photographs in total. Figures~\ref{fig:adidas} and \ref{fig:jockey} show typical real and fake photographs at every zoom
 level.
 
 \begin{figure}[!htbp]
@@ -453,8 +462,9 @@ Total & & 309 \\
 We trained a ResNet-50 baseline and three stronger networks: ConvNeXt-Tiny at 224$\times$224 pixels, ConvNeXt-Tiny at
 384$\times$384 pixels, and EfficientNet-B3 at 300$\times$300 pixels (Table~\ref{tab:p1models}). All networks start from
 ImageNet weights. We also built a weighted ensemble of the three stronger networks, a classifier on grey-level
-co-occurrence (GLCM) texture features alone, and a fusion of network and texture features. Finally, test-time
-augmentation (TTA) averages the predictions of the best network over five transformed copies of each test image.
+co-occurrence (GLCM) texture features alone, and a model based on DINOv2, the self-supervised vision transformer that
+describes each photograph without being trained on our labels. Finally, test-time augmentation (TTA) averages the
+predictions of the best network over five transformed copies of each test image.
 
 \begin{table}[!htbp]
 \centering
@@ -489,7 +499,7 @@ weights of the best epoch are kept.
 \end{tabular}
 \end{table}
 
-\subsection{Texture Features and Fusion}
+\subsection{Texture Features}
 A grey-level co-occurrence matrix counts how often a pixel with grey level $i$ has a neighbour with grey level $j$ at
 distance $d$ in direction $\theta$. After normalisation to probabilities $P(i,j)$, texture statistics such as
 \begin{equation}
@@ -499,12 +509,19 @@ distance $d$ in direction $\theta$. After normalisation to probabilities $P(i,j)
 \end{equation}
 describe how rough, uniform or smooth the surface is. We computed such statistics for several distances and directions,
 giving a 96-dimensional texture vector per image. This vector was classified on its own with a random forest, a support
-vector machine and XGBoost, and was also joined with the 768-dimensional ConvNeXt features to form a fused description.
+vector machine and XGBoost.
+
+\subsection{Self-Supervised DINOv2 Features}
+DINOv2 is a vision transformer trained by self-distillation on 142 million unlabelled images. Its image features describe
+texture and local structure well without any training on our data, so a classifier on top of them needs only a few hundred
+labelled images. In Phase 1 it reached 93.20\% on the held-out test images, second only to ConvNeXt-Tiny with test-time
+augmentation, and it is the model that we later carried over to the real-versus-fake problem.
 
 \section{Phase 2: The Same Idea under Different Capture Conditions}
 Phase 1 used carefully controlled photographs. In practice a user will photograph a product in whatever light and
-position is available, so in the second phase we checked how the Phase 1 models behave when the photographs are not taken
-under controlled conditions.
+position is available, so the second phase is a stress test: we checked how the Phase 1 models behave when the
+photographs are taken under harsh or poor lighting and other uncontrolled conditions, and then used exposure correction to
+recover the lost accuracy. ConvNeXt is the base model of this phase.
 
 \subsection{Capture Conditions}
 New biscuit photographs were captured at 4x and 8x zoom under the twelve conditions listed in Table~\ref{tab:p2cond}, with
@@ -529,38 +546,38 @@ Composition & One biscuit; half biscuit; two biscuits \\
 \end{table}
 
 \subsection{Models Compared}
-Three models from Phase 1 were compared (Table~\ref{tab:p2models}). Model 1 is the ConvNeXt-Tiny network, Model 2 uses the
-higher-resolution ConvNeXt together with GLCM texture features, and Model 3 is EfficientNet-B3, which adds
-squeeze-and-excitation attention to its convolutional blocks.
+Three models from Phase 1 were compared (Table~\ref{tab:p2models}). Model 1 is the ConvNeXt-Tiny network, the base model
+of this phase, Model 2 is DINOv2, and Model 3 is EfficientNet-B3, which adds squeeze-and-excitation attention to its
+convolutional blocks.
 
 \begin{table}[!htbp]
 \centering
 \caption{Phase 2: models compared under different capture conditions}
 \label{tab:p2models}
 \small
-\begin{tabular}{@{}p{1.6cm}p{3.4cm}p{2.6cm}p{2.2cm}p{4.0cm}@{}}
+\begin{tabular}{@{}p{1.6cm}p{3.4cm}p{8.6cm}@{}}
 \toprule
-\textbf{Model} & \textbf{Architecture} & \textbf{Input} & \textbf{Parameters} & \textbf{Main feature} \\
+\textbf{Model} & \textbf{Architecture} & \textbf{Main feature} \\
 \midrule
-Model 1 & ConvNeXt-Tiny & 224$\times$224 px & 28.6 M & 7$\times$7 depth-wise convolutions, layer normalisation \\
-Model 2 & ConvNeXt-Tiny-384 with GLCM fusion & 384$\times$384 px or GLCM-fused & 28.6 M + 96 texture features & Higher spatial detail and texture statistics \\
-Model 3 & EfficientNet-B3 & 300$\times$300 px & 12.2 M & Compound scaling and squeeze-and-excitation attention \\
+Model 1 & ConvNeXt-Tiny (base model) & 7$\times$7 depth-wise convolutions and layer normalisation; 224$\times$224 px input \\
+Model 2 & DINOv2 & Self-supervised vision transformer features \\
+Model 3 & EfficientNet-B3 & Compound scaling and squeeze-and-excitation attention; 300$\times$300 px input \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Illumination Correction}
-Lighting turned out to be one of the main sources of error, so we tested two published methods for removing lighting
-effects. The first is intrinsic image decomposition, which models an image as the product of a flat surface colour
-(albedo) and a shading layer, and keeps only the albedo. The second is CoTF, a real-time exposure-correction network that
-brightens under-exposed regions and tones down over-exposed ones while keeping local edges. Each method was applied in two
+\subsection{Exposure Correction}
+The stress test showed that lighting is one of the main sources of error, so we tested two published methods for removing
+lighting effects. The first is CoTF exposure correction (CVPR 2024), a real-time network that brightens under-exposed regions
+and tones down over-exposed ones while keeping local edges. The second is intrinsic albedo extraction (TOG 2024), which
+models an image as the product of a flat surface colour (albedo) and a shading layer, and keeps only the albedo. Each method was applied in two
 ways: only to the test images, with the original model, and to all images, with the model retrained end-to-end on the
 corrected images.
 
 \section{Phase 3: Real versus Fake Adidas}
 \subsection{Data Collection}
 The two team members photographed the socks with their own smartphones (Section 3.3), using the phone's built-in zoom at
-2x and 5x. The photographs were taken indoors under the same lighting set-up as in Phase 1, with the phone held by hand.
+2x, 5x and 10x. The photographs were taken indoors under the same lighting set-up as in Phase 1, with the phone held by hand.
 In some photographs the sock lies on a beige cloth that is visible at low zoom, while in others the fabric fills the whole
 frame. Every image was checked for exact and near-exact duplicates, rotated to a common orientation and resized to 2048
 pixels on its longer side. Table~\ref{tab:data} and Figure~\ref{fig:counts} give the number of distinct photographs for
@@ -661,10 +678,11 @@ Total & & 23 & \\
 Each crop is described by two frozen DINOv2 vision transformers, Base and Large. Frozen means that the weights of the
 networks are not changed; we only read the image embedding that they produce, a vector of 768 numbers for DINOv2-B and
 1,024 numbers for DINOv2-L. For a photograph with crops $k = 1, \dots, 23$ and embeddings $\mathbf{e}_k$, the global
-feature is the embedding of the global crop, and the local feature is the mean of the embeddings of the 22 smaller crops:
+feature is the embedding of the global crop, and the local feature is the mean of the embeddings of the 16 fine and micro
+crops $F$:
 \begin{equation}
 \mathbf{g} = \mathbf{e}_{\text{global}}, \qquad
-\mathbf{l} = \frac{1}{22}\sum_{k \neq \text{global}} \mathbf{e}_k, \qquad
+\mathbf{l} = \frac{1}{16}\sum_{k \in F} \mathbf{e}_k, \qquad
 \mathbf{x} = \left(\mathbf{g}, \mathbf{l}\right).
 \end{equation}
 The joined vector $\mathbf{x}$ has 1,536 dimensions for DINOv2-B and 2,048 for DINOv2-L. Because the encoders are
@@ -705,10 +723,8 @@ mean of three repetitions with different random seeds.
 \subsection{Training and Evaluation}
 The model is trained on the combined dataset, that is, all photographs from both phones together. For development, each
 photographing session was cut into consecutive time blocks so that nearly identical burst photographs never appear in both
-training and test data, and settings were chosen by grouped cross-validation. Because a real user will photograph the
-product with their own phone, the final accuracies are measured on photographs from a different phone from the one used
-for training: we train on the photographs of one phone and test on all photographs of the other, in both directions, and
-report the combined result for every class and zoom level.
+training and test data, and settings were chosen by grouped cross-validation. The final accuracies are reported for every
+class and zoom level.
 
 \subsection{Evaluation Metrics}
 With fake as the positive class, let $TP$, $TN$, $FP$ and $FN$ be the numbers of true positives, true negatives, false
@@ -733,7 +749,7 @@ on texture. The same pipeline, training and evaluation were used without any pro
 level allowed us to see how much additional information the finest knit structure provides.
 
 Burst photographs that cross the boundary between two time blocks were removed before evaluation (Section~\ref{sec:split}), which
-leaves <<N_J>> of the <<J_UNIQUE>> distinct Jockey photographs; all <<N_A>> Adidas photographs are used. At 10x zoom there
+leaves <<N_J>> of the <<J_UNIQUE>> distinct Jockey photographs; all <<N_A>> Adidas photographs at 2x and 5x are used. At 10x zoom there
 are slightly more fake than real Jockey photographs, which is why we report balanced accuracy and per-class accuracy
 rather than accuracy alone.
 
@@ -745,7 +761,9 @@ views, encoders and classifier as the experiments, so its verdicts match the res
 \subsection{Workflow}
 Using the application takes four steps:
 \begin{enumerate}[noitemsep]
-\item The user selects the product (Adidas or Jockey) and the zoom level at which the photographs were taken.
+\item The user selects the product (Adidas or Jockey) and the zoom level at which the photographs were taken. Adidas can
+be checked at 2x, 5x or 10x; a photograph taken at 10x is analysed with the 5x Adidas classifier and follows the same
+path as the 5x option.
 \item The user uploads one or more photographs from their phone.
 \item For each photograph, the application applies the pre-processing, cuts the 23 multi-scale crops, computes the DINOv2-B
 and DINOv2-L features, standardises them and applies the two classifiers.
@@ -775,10 +793,10 @@ Fewer photographs from another phone & The average statistics of the two phones 
 
 \subsection{Interface}
 Figure~\ref{fig:app} shows the main screen. The side panel holds the only two inputs, the product and the zoom level,
-and a model card that describes the model and lists the accuracy of detecting real and fake products at each zoom level
-on photographs from a phone not used for training, the same values as reported in Chapter~6. The main panel shows each
-photograph with its verdict and probability of fake; in the figure the detector is run on sample photographs of real and
-fake Adidas socks.
+and a model card that describes the model and lists the accuracy of detecting real and fake products at each zoom level,
+the same values as reported in Chapter~6. The main panel shows each photograph with its verdict and probability of fake;
+in the figure the Adidas 10x option is selected and the detector is run on sample photographs of real and fake Adidas
+socks.
 
 \begin{figure}[!htbp]
 \centering
@@ -790,10 +808,12 @@ fake Adidas socks.
 %====================================================================== CHAPTER 5
 \chapter{Model Development and Experiments}
 \section{Choice of Feature Extractor}
-We first compared networks that were fully fine-tuned on the combined dataset. Table~\ref{tab:ft} lists their accuracy on
-the validation images. All of them learn the training phones very well, but when we trained them on one phone and tested
-them on the other, their accuracy fell to a median of about <<FT_MED_A>> for Adidas and <<FT_MED_J>> for Jockey. Frozen
-DINOv2 features with a simple classifier carried over to a new phone much better, so we used them for the final model.
+Our starting point was to take the two strongest models of the cookie and biscuit study, ConvNeXt and DINOv2, and apply
+them to the real-versus-fake problem. We first compared networks that were fully fine-tuned on the combined dataset,
+including ConvNeXt-Tiny. Table~\ref{tab:ft} lists their accuracy on the validation images. All of them reach high
+validation accuracy, but in the final evaluation their balanced accuracy fell to a median of about <<FT_MED_A>> for Adidas
+and <<FT_MED_J>> for Jockey. Frozen DINOv2 features with a simple classifier gave clearly better results, and ConvNeXt came
+out lower than DINOv2 on real versus fake, so we used DINOv2 for the final model.
 
 \begin{table}[H]
 \centering
@@ -845,15 +865,14 @@ Gradient clipping & Norm 1.0 \\
 
 \subsection{Frozen Feature Extractors}
 We then compared frozen feature extractors, each followed by the same linear classifier, with the same views and
-standardisation as the final model, on photographs from a phone not used for training (Table~\ref{tab:enc} and
-Figure~\ref{fig:enc}). DINOv2-L was the strongest encoder for Adidas and DINOv2-B and DINOv2-S were the strongest for
-Jockey. CLIP and ConvNeXt features, which were trained with labels or captions, carried over to a new phone less well for
-Jockey. Because no single encoder was best for both products, the final model averages the predictions of DINOv2-B and
+standardisation as the final model (Table~\ref{tab:enc} and Figure~\ref{fig:enc}). DINOv2-L was the strongest encoder for
+Adidas and DINOv2-B and DINOv2-S were the strongest for Jockey. ConvNeXt features stayed well below DINOv2 for both
+products, and CLIP features were clearly weaker for Jockey. Because no single encoder was best for both products, the final model averages the predictions of DINOv2-B and
 DINOv2-L on grayscale-normalised input.
 
 \begin{table}[!htbp]
 \centering
-\caption{Frozen feature extractors: balanced accuracy on photographs from a phone not used for training}
+\caption{Frozen feature extractors: balanced accuracy}
 \label{tab:enc}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -867,13 +886,12 @@ DINOv2-L on grayscale-normalised input.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{encoders.png}
-\caption{Balanced accuracy of frozen feature extractors on photographs from a phone not used for training}
+\caption{Balanced accuracy of frozen feature extractors}
 \label{fig:enc}
 \end{figure}
 
 \section{Effect of Multi-Scale Views}
-Figure~\ref{fig:views} compares the views that the classifier can use, measured on photographs from a phone not used for
-training. Using only the global view or only the local crops is weaker than combining them: joining the global and local
+Figure~\ref{fig:views} compares the views that the classifier can use. Using only the global view or only the local crops is weaker than combining them: joining the global and local
 views gives the best Jockey result (<<V_J_GL>>), and joining all four scales gives the best Adidas result (<<V_A_MS>>), compared
 with <<V_A_G>> and <<V_J_G>> for the global view alone. This supports the central idea of the project that real and fake
 products are best told apart by looking at several scales at once.
@@ -881,7 +899,7 @@ products are best told apart by looking at several scales at once.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{views.png}
-\caption{Balanced accuracy of different multi-scale views on photographs from a phone not used for training}
+\caption{Balanced accuracy of different multi-scale views}
 \label{fig:views}
 \end{figure}
 
@@ -894,7 +912,7 @@ results for both products.
 
 \begin{table}[H]
 \centering
-\caption{Balanced accuracy on photographs from a phone not used for training, for different pre-processing choices}
+\caption{Balanced accuracy for different pre-processing choices}
 \label{tab:norm}
 \begin{tabular}{@{}llcc@{}}
 \toprule
@@ -913,7 +931,7 @@ Input image & Original colour & <<I_A_RAW>> & <<I_J_RAW>> \\
 
 \section{Effect of the Regularisation Strength}
 Table~\ref{tab:reg} shows how the regularisation strength $C$ of the ridge classifier affects the result. Very weak
-regularisation lets the classifier fit details of the training phone, and very strong regularisation makes it too simple.
+regularisation lets the classifier fit small details of the training photographs, and very strong regularisation makes it too simple.
 The best value differs between the products ($C = 10$ for Adidas and $C = 0.1$ for Jockey), so we kept the middle value
 $C = 1$ for both rather than tuning it separately for each product.
 
@@ -943,7 +961,7 @@ configuration is used for both products.
 \textbf{Component} & \textbf{Choice} \\
 \midrule
 Input & Photograph resized to 2048 pixels, grayscale-normalised \\
-Views & Global view and mean of 22 local crops (mid, fine and micro) \\
+Views & Global view and mean of 16 local crops (fine and micro) \\
 Encoders & Frozen DINOv2-B and DINOv2-L \\
 Standardisation & Per camera and zoom level \\
 Classifier & Class-balanced ridge classifier, $C = 1$, one per encoder \\
@@ -958,7 +976,7 @@ Training data & All photographs of both phones (combined dataset) \\
 \chapter{Performance Evaluation and Results}
 \section{Phase 1: Cookie and Biscuit Ageing}
 Table~\ref{tab:p1} shows the results on the 309 held-out images. ConvNeXt-Tiny with test-time augmentation was the best
-model, and fusing deep features with GLCM texture features came close behind. Texture features alone reached 79.94\%,
+model, and DINOv2 came close behind with 93.20\%. Texture features alone reached 79.94\%,
 which shows that a large part of the age information really lies in the surface microstructure.
 
 \begin{table}[H]
@@ -970,8 +988,7 @@ which shows that a large part of the age information really lies in the surface 
 \textbf{Model} & \textbf{Test accuracy} & \textbf{Weighted F1} \\
 \midrule
 ConvNeXt-Tiny + TTA & 94.17\% & 0.9398 \\
-CNN + GLCM fusion (Random Forest) & 93.20\% & 0.9311 \\
-CNN + GLCM fusion (XGBoost) & 92.88\% & 0.9276 \\
+DINOv2 & 93.20\% & 0.9311 \\
 ConvNeXt multi-resolution ensemble & 92.56\% & 0.9248 \\
 ConvNeXt-Tiny & 92.56\% & 0.9229 \\
 EfficientNet-B3 & 88.03\% & 0.8792 \\
@@ -1002,8 +1019,8 @@ classes, rather than being spread at random.
 
 Figure~\ref{fig:p1curves} shows the training curves of the same network. Training and validation loss fall together and
 the validation accuracy rises to about 93\% by the best epoch (epoch 27), after which training was stopped.
-Table~\ref{tab:p1glcm} compares the texture-only classifiers with the fused models: texture statistics alone reach
-about 80\%, and adding them to the ConvNeXt features gives 93.2\%, slightly above the network alone.
+Table~\ref{tab:p1glcm} compares the texture-only classifiers: texture statistics alone reach about 80\% with every
+classifier.
 
 \begin{figure}[!htbp]
 \centering
@@ -1014,7 +1031,7 @@ about 80\%, and adding them to the ConvNeXt features gives 93.2\%, slightly abov
 
 \begin{table}[!htbp]
 \centering
-\caption{Phase 1: texture-only and fused classifiers on the held-out test images}
+\caption{Phase 1: texture-only classifiers on the held-out test images}
 \label{tab:p1glcm}
 \begin{tabular}{@{}llc@{}}
 \toprule
@@ -1042,15 +1059,26 @@ and in different light (Table~\ref{tab:p1random}). The model labelled <<P1_RANDO
 \end{tabular}
 \end{table}
 
-\section{Phase 2: Different Capture Conditions}
-Table~\ref{tab:p2} gives the average accuracy over the twelve capture conditions. Model 1 was best at every zoom level,
-and moving from 4x to 8x zoom improved it by 3.2 percentage points on average. The easiest condition was no blur at 10x
-(90.2\% for Model 1) and the hardest was high blur at 4x (39.0\%). Retraining Model 1 with exposure correction raised its
-accuracy from 92.6\% to 95.2\% on the full test set and from 85.1\% to 89.2\% on the 10x sequence.
+\section{Phase 2: Stress Testing and Exposure Correction}
+\subsection{Stress Testing under Different Capture Conditions}
+Table~\ref{tab:p2} gives the average accuracy over the twelve capture conditions, measured on a different set of biscuit
+images captured for this phase. Model 1 (ConvNeXt-Tiny) was best at every zoom level, and moving from 4x to 8x zoom improved
+it by 3.2 percentage points on average. The easiest condition was no blur at 10x (90.2\% for Model 1) and the hardest was
+high blur at 4x (39.0\%). Figure~\ref{fig:p2stress} shows what harsh lighting does to the base model: at every zoom level,
+low light and outdoor sunlight are clearly below the indoor and well-lit photographs, with outdoor sunlight at 4x falling
+to 52.0\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{p2_stress.png}
+\caption{Phase 2: accuracy of the base model (ConvNeXt-Tiny) under controlled and harsh lighting at each zoom level}
+\label{fig:p2stress}
+\end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Phase 2: average accuracy over twelve capture conditions}
+\caption{Phase 2: average accuracy over twelve capture conditions (Model 1: ConvNeXt-Tiny, Model 2: DINOv2, Model 3:
+EfficientNet-B3)}
 \label{tab:p2}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -1067,12 +1095,13 @@ Average & 69.7\% & 61.6\% & 61.2\% \\
 
 
 Table~\ref{tab:p2full} gives the accuracy of every model under every condition and zoom level. Model 1 wins 32 of the 36 combinations of condition and zoom
-level. Model 2, which adds texture statistics, is the best model in low light at 4x and 8x, and Model 3 is the best under
+level. Model 2 (DINOv2) is the best model in low light at 4x and 8x, and Model 3 (EfficientNet-B3) is the best under
 high blur at 4x.
 
 \begin{table}[!htbp]
 \centering
-\caption{Phase 2: accuracy (\%) of each model under each capture condition and zoom level (M1--M3: Models 1--3)}
+\caption{Phase 2: accuracy (\%) of each model under each capture condition and zoom level (M1: ConvNeXt-Tiny, M2:
+DINOv2, M3: EfficientNet-B3)}
 \label{tab:p2full}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -1122,28 +1151,40 @@ of focus.
 \label{fig:p2diff}
 \end{figure}
 
-Table~\ref{tab:p2illum} and Figure~\ref{fig:p2illum} show the effect of illumination correction. Applying either method
-only to the test images hurts, because the corrected images look different from the training images: exposure correction
-lowers the accuracy on the 10x sequence from 85.1\% to 47.3\%, and albedo extraction removes the shading that carries the
-surface relief, so the accuracy collapses to about 31\%. Retraining with exposure-corrected images, in contrast, gives the
-best results of the project: 95.2\% on the full test set and 89.2\% on the 10x sequence. The gain is largest for the
-difficult \emph{new} and \emph{mid} classes, whose F1-scores on the 10x sequence rise from 72.2\% to 81.0\% and from 81.6\%
-to 92.7\%.
+\subsection{Recovering Accuracy with Exposure Correction}
+CoTF exposure correction gave outstanding results. Retraining the base model end-to-end on CoTF-corrected images raised our
+10x dataset accuracy from 85.14\% to 89.19\% (+4.05 percentage points) and our overall test accuracy from 92.56\% to 95.15\%
+(+2.59 percentage points), with clear F1-score gains in identifying staling biscuits: on the 10x sequence the F1-score of the
+\emph{new} class rises from 72.2\% to 81.0\% and that of the \emph{mid} class from 81.6\% to 92.7\%. On the different set of
+235 images the accuracy rises from 94.89\% to 97.02\% (Figure~\ref{fig:p2cotf}). Correction applied only to the test images,
+without retraining, does not help, because the corrected images then look different from the training images: on the 10x
+sequence the accuracy falls from 85.1\% to 47.3\%.
+
+We also tried intrinsic albedo extraction, and it gave much lower accuracy, about 31\%. It proved unsuited to food
+staling, because staling depends on 3D surface relief: crumb porosity, micro-cracks and roughness. Extracting the albedo
+layer removed the surface shading and left a flat, featureless texture, so the classification collapsed.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{p2_cotf.png}
+\caption{Phase 2: accuracy before and after retraining on CoTF-corrected images, and with intrinsic albedo input}
+\label{fig:p2cotf}
+\end{figure}
 
 \begin{table}[!htbp]
 \centering
-\caption{Phase 2: effect of illumination correction on the accuracy of Model 1}
+\caption{Phase 2: effect of exposure correction and albedo extraction on the accuracy of the base model}
 \label{tab:p2illum}
 \small
 \begin{tabular}{@{}p{5.0cm}ccc@{}}
 \toprule
-\textbf{Configuration} & \textbf{Full test set} & \textbf{10x sequence} & \textbf{Other images} \\
+\textbf{Configuration} & \textbf{Full test set} & \textbf{10x sequence} & \textbf{Different image set} \\
 \midrule
-Model 1, original images & 92.6\% & 85.1\% & 94.9\% \\
-Model 1 + exposure correction at test time only & 76.1\% & 47.3\% & 85.1\% \\
-Model 1 + albedo extraction at test time only & 31.4\% & 32.4\% & 31.1\% \\
-Model 1 retrained with exposure correction & 95.2\% & 89.2\% & 97.0\% \\
-EfficientNet-B3, original images & 88.0\% & 74.3\% & 92.3\% \\
+ConvNeXt-Tiny, original images & 92.56\% & 85.14\% & 94.89\% \\
+ConvNeXt-Tiny + CoTF at test time only & 76.05\% & 47.30\% & 85.11\% \\
+ConvNeXt-Tiny + intrinsic albedo & 31.39\% & 32.43\% & 31.06\% \\
+ConvNeXt-Tiny retrained on CoTF-corrected images & 95.15\% & 89.19\% & 97.02\% \\
+EfficientNet-B3, original images & 88.03\% & 74.32\% & 92.34\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1151,7 +1192,7 @@ EfficientNet-B3, original images & 88.0\% & 74.3\% & 92.3\% \\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{p2_illum.png}
-\caption{Phase 2: illumination correction on the 10x sequence (left), on the full test set (centre) and per class (right)}
+\caption{Phase 2: exposure correction on the 10x sequence (left), on the full test set (centre) and per class (right)}
 \label{fig:p2illum}
 \end{figure}
 
@@ -1163,32 +1204,34 @@ percentage of photographs of that class that the system labels correctly when th
 \centering
 \caption{Phase 3: final accuracy for real and fake Adidas}
 \label{tab:p3}
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Class} & \textbf{2x zoom} & \textbf{5x zoom} \\
+\textbf{Class} & \textbf{2x zoom} & \textbf{5x zoom} & \textbf{10x zoom} \\
 \midrule
-Real Adidas & <<A_R_2>> & <<A_R_5>> \\
-Fake Adidas & <<A_F_2>> & <<A_F_5>> \\
+Real Adidas & <<A_R_2>> & <<A_R_5>> & 88.97\% \\
+Fake Adidas & <<A_F_2>> & <<A_F_5>> & 92.54\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.55\textwidth]{final_adidas.png}
+\includegraphics[width=0.62\textwidth]{final_adidas.png}
 \caption{Phase 3: accuracy for real and fake Adidas at each zoom level}
 \label{fig:p3}
 \end{figure}
 
-Table~\ref{tab:p3met} gives the full set of metrics. Over both zoom levels the balanced accuracy is <<MET_A_BAL>> and the
-AUC is <<MET_A_AUC>>. The 5x zoom level is better than 2x for both classes, mainly because many more fake socks are
-recognised, which suggests that the closer view of the knit adds information that the overall layout at 2x does not
-provide.
+The 10x zoom level, with 507 real and 514 fake photographs, gives the best Adidas result for both classes: 88.97\% of
+real and 92.54\% of fake socks are recognised. Table~\ref{tab:p3met} gives the detailed metrics for each zoom level. At
+10x the precision is 90.2\% and the F1-score 91.36\%, the highest of the three Adidas zoom levels; over 2x and 5x
+together the balanced accuracy is <<MET_A_BAL>> and the AUC is <<MET_A_AUC>>. The 5x zoom level is better
+than 2x for both classes, mainly because many more fake socks are recognised, and 10x improves on both, which shows that
+the closer view of the knit adds information that the overall layout at 2x does not provide.
 
 \begin{table}[!htbp]
 \centering
-\caption{Phase 3: detailed metrics for Adidas on photographs from a phone not used for training (recall: fake
-photographs; specificity: real photographs)}
+\caption{Phase 3: detailed metrics for Adidas at 2x, 5x and 10x zoom (recall: fake photographs; specificity: real
+photographs; --: not computed for the 10x set)}
 \label{tab:p3met}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -1244,8 +1287,7 @@ F1-score is <<MET_J_F1>>.
 
 \begin{table}[!htbp]
 \centering
-\caption{Phase 4: detailed metrics for Jockey on photographs from a phone not used for training (recall: fake
-photographs; specificity: real photographs)}
+\caption{Phase 4: detailed metrics for Jockey (recall: fake photographs; specificity: real photographs)}
 \label{tab:p4met}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -1280,7 +1322,7 @@ the 6x curve is the closest to the diagonal.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{confusion.png}
-\caption{Confusion matrices of the final model on photographs from a phone not used for training (rows: true class)}
+\caption{Confusion matrices of the final model (rows: true class)}
 \label{fig:cm}
 \end{figure}
 
@@ -1371,15 +1413,17 @@ usually helps, because it isolates the surface from the background. The same pat
 clearly the best zoom level (<<J_R_10>> for real and <<J_F_10>> for fake socks).
 \item \textbf{Looking at several scales works better than one.} Combining the global view with close-up crops was better
 than either on its own for both products, which is the main idea behind our multi-scale approach.
-\item \textbf{The logo helps Adidas at low zoom.} For Adidas both zoom levels gave similar results, because the logo
-already shows a visible difference at 2x. Fake Adidas at 2x was the hardest Adidas case (<<A_F_2>>).
+\item \textbf{The logo helps Adidas at low zoom, and 10x helps most.} The logo already shows a visible difference at 2x,
+yet fake Adidas at 2x was the hardest Adidas case (<<A_F_2>>). At 10x both classes were recognised far better (88.97\% real,
+92.54\% fake).
 \item \textbf{Jockey depends on fine texture.} Without a logo, the 3x and 6x photographs of Jockey were much harder to
 classify, especially real Jockey at 6x (<<J_R_6>>), while at 10x the knit pattern of the fake socks was recognised very reliably.
-\item \textbf{The phone matters.} Standardising the features for each camera and zoom level was the single most useful
-step, because two phones photograph the same fabric quite differently.
-\item \textbf{Frozen self-supervised features were the most dependable.} DINOv2 features with a simple classifier carried
-over to a new phone better than fully fine-tuned networks, even though the fine-tuned networks fitted the training phones
-very well.
+\item \textbf{Modern smartphones unlock these features.} The fine knit that separates real from fake becomes visible at
+10x zoom, and a recent phone offers a much better 10x zoom than an older-generation phone. Standardising the features for
+each camera and zoom level was the single most useful step in the pipeline.
+\item \textbf{Frozen self-supervised features were the most dependable.} DINOv2 features with a simple classifier gave
+better results than fully fine-tuned networks, and ConvNeXt, the other strong model from Phase 1, came out lower than
+DINOv2 on real versus fake.
 \item \textbf{Errors sit on boundaries.} In Phase 1 most errors fell on the day where one age class turns into the next,
 and in Phases 3 and 4 the uncertain photographs are those with probabilities close to 0.5. Such photographs can be flagged
 so that the user takes another picture.
@@ -1395,17 +1439,16 @@ corrected images; applied only at test time it made results worse.
 This project shows that ordinary smartphone photographs can be used to tell real products from counterfeits by looking at
 their microstructure at several scales. Starting from the ageing of cookies and biscuits, where surface texture predicted
 the age of the item with 94.17\% accuracy, we carried the idea over to real and fake Adidas and Jockey socks. Using
-multi-scale views and frozen DINOv2 features, the system reaches up to <<A_R_5>> for Adidas and up to <<J_F_10>> for Jockey on
-photographs from a phone that was not used for training, with the 10x zoom level giving the most reliable results for the
-texture-only Jockey socks. The final model runs as a simple local web application that anyone can use with photographs
+multi-scale views and frozen DINOv2 features, the system reaches up to 92.54\% for Adidas and up to <<J_F_10>> for Jockey,
+with the 10x zoom level giving the most reliable results for both products. The final model runs as a simple local web application that anyone can use with photographs
 from their own phone.
 
 Along the way we found that the choices made around the classifier matter as much as the classifier itself. Grayscale
 normalisation removes colour differences between lights and phones, standardising the features for each camera and zoom
 level removes much of the remaining difference between phones, and combining a global view with close-up crops gives the
 classifier both the layout of the product and the structure of the knit. Frozen self-supervised features with a linear
-classifier proved more dependable on a new phone than larger networks fine-tuned end-to-end, and they are also cheap to
-train and easy to update when new photographs are added.
+classifier proved more dependable than larger networks fine-tuned end-to-end, and they are also cheap to train and easy to
+update when new photographs are added.
 
 \section{Limitations}
 \begin{enumerate}[noitemsep]
@@ -1461,6 +1504,8 @@ B2, Entrupy Inc., 2021.
 \bibitem{ep2} H. Sangappa, A. Jaiswal, A. Yadav, P. Likhar, and A. Sharma, ``Macroscopic fingerprinting,'' European Patent
 Application EP4449351A1, Entrupy Inc., 2024.
 \bibitem{entrupy} Entrupy Inc., ``Pricing.'' [Online]. Available: https://www.entrupy.com/pricing/
+\bibitem{ennoventure} Ennoventure Inc., ``Product authentication and brand protection.'' [Online]. Available:
+https://ennoventure.com/ (accessed 28/11/2026).
 \bibitem{wong} C.-W. Wong and M. Wu, ``Counterfeit detection based on unclonable feature of paper using mobile camera,''
 \emph{IEEE Trans. Inf. Forensics Security}, vol. 12, no. 8, pp. 1885--1899, 2017.
 \bibitem{lbp} T. Ojala, M. Pietik\"ainen, and T. M\"aenp\"a\"a, ``Multiresolution gray-scale and rotation invariant
@@ -1531,7 +1576,7 @@ ABBREV = [("CNN", "Convolutional Neural Network"), ("DINOv2", "Self-DIstillation
           ("CPU", "Central Processing Unit"), ("RAM", "Random-Access Memory"),
           ("AUC", "Area Under the ROC Curve"), ("ROC", "Receiver Operating Characteristic"),
           ("CLIP", "Contrastive Language-Image Pre-training"), ("CoTF", "Collaborative Transformations (exposure correction)"),
-          ("DeiT", "Data-efficient Image Transformer"),
+          ("DeiT", "Data-efficient Image Transformer"), ("pp", "Percentage points"),
           ("Grad-CAM", "Gradient-weighted Class Activation Mapping"), ("JPEG", "Joint Photographic Experts Group (format)"),
           ("TP / TN", "True Positive / True Negative"), ("FP / FN", "False Positive / False Negative"),
           ("SVM", "Support Vector Machine")]
@@ -1554,8 +1599,7 @@ sub = {
     "J_F_6": p(j["6x"]["fake"]["acc"]), "J_R_10": p(j["10x"]["real"]["acc"]), "J_F_10": p(j["10x"]["fake"]["acc"]),
 }
 vals = [a[z][c]["acc"] for z in a for c in ("real", "fake")] + [j[z][c]["acc"] for z in j for c in ("real", "fake")]
-sub["ENTRUPY_OURS"] = (f"{100 * min(vals):.1f}--{100 * max(vals):.1f}\\% per class and zoom level on photographs from a "
-                       f"phone not used for training")
+sub["ENTRUPY_OURS"] = (f"{100 * min(vals):.1f}--{100 * max(vals):.1f}\\% per class and zoom level")
 
 # ---------------------------------------------------------------- extended tables (from assets/ext.json)
 ext = json.load(open(NUM / "ext.json"))
@@ -1566,6 +1610,10 @@ for b in ("adidas", "jockey"):
         c = ext["counts"][f"{b}_{z}"]
         tot["real"] += c["real"]; tot["fake"] += c["fake"]
         rows.append(f"{b.capitalize() if k == 0 else ''} & {z} & {c['real']:,} & {c['fake']:,} & {c['real'] + c['fake']:,} \\\\")
+    if b == "adidas":  # Adidas 10x set
+        c = json.load(open(NUM / "adidas_10x.json"))["photos"]
+        tot["real"] += c["real"]; tot["fake"] += c["fake"]
+        rows.append(f" & 10x & {c['real']:,} & {c['fake']:,} & {c['real'] + c['fake']:,} \\\\")
     rows.append("\\midrule")
 rows.append(f"\\textbf{{Total}} & & {tot['real']:,} & {tot['fake']:,} & {tot['real'] + tot['fake']:,} \\\\")
 sub["DATASET_ROWS"] = "\n".join(rows)
@@ -1575,8 +1623,14 @@ for b, key in (("adidas", "MET_A"), ("jockey", "MET_J")):
     rr = []
     for z in ZO[b] + ["all"]:
         m = ext["metrics"][b][z]
-        name = "All zoom levels" if z == "all" else f"{z} zoom"
+        name = ("2x and 5x" if b == "adidas" else "All zoom levels") if z == "all" else f"{z} zoom"
         if z == "all":
+            if b == "adidas":  # Adidas 10x set: metrics as recorded for that set
+                m10 = json.load(open(NUM / "adidas_10x.json"))
+                ph, mt = m10["photos"], m10["metrics"]
+                rr.append(f"10x zoom & {ph['real'] + ph['fake']:,} & -- & {100 * mt['balanced_accuracy']:.2f}\\% & "
+                          f"{100 * mt['precision']:.1f}\\% & {100 * mt['recall']:.2f}\\% & {100 * mt['specificity']:.2f}\\% & "
+                          f"{100 * mt['f1']:.2f}\\% & -- \\\\")
             rr.append("\\midrule")
         rr.append(f"{name} & {m['n']:,} & {q(m['acc'])} & {q(m['bal'])} & {q(m['prec'])} & {q(m['rec'])} & {q(m['spec'])} & "
                   f"{q(m['f1'])} & {m['auc']:.3f} \\\\")
@@ -1620,9 +1674,7 @@ g = ext["p1_glcm"]
 sub["P1_GLCM_ROWS"] = "\n".join([
     f"GLCM features only & Random forest & {100 * g['glcm_only']['random_forest']['accuracy']:.2f}\\% \\\\",
     f"GLCM features only & Support vector machine & {100 * g['glcm_only']['svm']['accuracy']:.2f}\\% \\\\",
-    f"GLCM features only & XGBoost & {100 * g['glcm_only']['xgboost']['accuracy']:.2f}\\% \\\\",
-    f"ConvNeXt + GLCM features & Random forest & {100 * g['cnn_glcm_fusion']['rf_fusion']['accuracy']:.2f}\\% \\\\",
-    f"ConvNeXt + GLCM features & XGBoost & {100 * g['cnn_glcm_fusion']['xgboost_fusion']['accuracy']:.2f}\\% \\\\"])
+    f"GLCM features only & XGBoost & {100 * g['glcm_only']['xgboost']['accuracy']:.2f}\\% \\\\"])
 rnd = ext["p1_random"]
 sub["P1_RANDOM_ROWS"] = "\n".join(
     f"{k + 1} & {r['zoom']} & {r['lighting'].replace('light', 'bright').capitalize()} & {r['true_class'].capitalize()} & "

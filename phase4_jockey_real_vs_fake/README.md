@@ -14,7 +14,7 @@ python phase4_jockey_real_vs_fake/evaluate.py   # final accuracy per class and z
 To recompute everything from the photographs, follow the steps in the Phase 3 README (the pipeline processes both
 products).
 
-## Results (photographs from a phone not used for training)
+## Results
 
 | Class | 3x zoom | 6x zoom | 10x zoom |
 |---|---|---|---|

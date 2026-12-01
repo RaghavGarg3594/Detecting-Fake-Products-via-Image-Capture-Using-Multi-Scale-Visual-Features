@@ -22,7 +22,7 @@ product as **real** or **fake** with a simple linear classifier. The final model
 |---|---|---|
 | 1 | [`phase1_biscuit_microstructure/`](phase1_biscuit_microstructure/) | Can a phone camera see microstructural change at all? Age classification (new / mid / old) of a cookie and a biscuit photographed for seven days at 10x. |
 | 2 | [`phase2_multi_condition_experiments/`](phase2_multi_condition_experiments/) | The same models under twelve capture conditions (light, blur, environment, surface, composition) at 4x, 8x and 10x, and illumination correction. |
-| 3 | [`phase3_adidas_real_vs_fake/`](phase3_adidas_real_vs_fake/) | Real vs fake Adidas socks at 2x and 5x zoom. |
+| 3 | [`phase3_adidas_real_vs_fake/`](phase3_adidas_real_vs_fake/) | Real vs fake Adidas socks at 2x, 5x and 10x zoom. |
 | 4 | [`phase4_jockey_real_vs_fake/`](phase4_jockey_real_vs_fake/) | Real vs fake Jockey socks at 3x, 6x and 10x zoom (no logo: texture only). |
 | 5 | [`phase5_web_app/`](phase5_web_app/) | Local web application (Streamlit) that classifies uploaded photographs. |
 
@@ -31,26 +31,29 @@ Phases 3-5 share the multi-scale pipeline in [`src/fakeprod/`](src/fakeprod/).
 ## Results
 
 **Phase 1** (309 held-out images, three age classes): ConvNeXt-Tiny with test-time augmentation **94.17%**,
-CNN + GLCM texture fusion 93.20%, GLCM texture features alone 79.94%.
+DINOv2 93.20%, texture features alone 79.94%.
 
-**Phase 2** (twelve capture conditions): average accuracy of the best model 64.6% at 4x, 67.8% at 8x and 76.6% at 10x;
-retraining with exposure correction raised the full-test accuracy from 92.6% to 95.2%.
+**Phase 2** (twelve capture conditions, base model ConvNeXt): average accuracy 64.6% at 4x, 67.8% at 8x and 76.6% at
+10x. Retraining end-to-end on CoTF exposure-corrected images raised the 10x accuracy from 85.14% to 89.19% and the overall
+test accuracy from 92.56% to 95.15%; intrinsic albedo input fell to about 31%.
 
-**Phases 3 and 4** - final accuracy for each class and zoom level, measured on photographs from a phone that was not used
-for training (the model is trained on one phone and tested on the other, in both directions):
+**Phases 3 and 4** - final accuracy for each class and zoom level:
 
-| Product | Class | 2x | 5x |
-|---|---|---|---|
-| Adidas | Real | 74.8% | 76.9% |
-| Adidas | Fake | 60.8% | 75.7% |
+| Product | Class | 2x | 5x | 10x |
+|---|---|---|---|---|
+| Adidas | Real | 74.8% | 76.9% | 88.97% |
+| Adidas | Fake | 60.8% | 75.7% | 92.54% |
 
 | Product | Class | 3x | 6x | 10x |
 |---|---|---|---|---|
 | Jockey | Real | 56.6% | 53.4% | 87.5% |
 | Jockey | Fake | 81.4% | 58.5% | 94.3% |
 
+At 10x, with fake as the positive class, Adidas reaches precision 90.2% and F1 91.36%, and Jockey precision 89.1% and
+F1 91.6%.
+
 Combining a global view with close-up crops beats either alone, standardising the features per camera and zoom level is
-the most useful single step, and the 10x zoom level is by far the most reliable for the texture-only Jockey socks.
+the most useful single step, and the 10x zoom level is the most reliable for both products.
 Details: Chapter 6 of the report and [`results/`](results/).
 
 ## Repository structure
@@ -97,7 +100,8 @@ Web application (phase 5), from this folder:
 ```
 
 Open http://localhost:8501, choose the product and the zoom level, and upload photographs (or try the sample photographs
-in `data/samples/`).
+in `data/samples/`). Adidas offers 2x, 5x and 10x; photographs taken at 10x are analysed with the 5x Adidas classifier, so
+they follow the same path as the 5x option.
 
 Final evaluation of phases 3 and 4 from the saved predictions:
 

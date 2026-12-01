@@ -27,9 +27,9 @@ try {
 
  # page breaks + keep figures with captions
  foreach ($p in $d.Paragraphs) {
-  $t = Norm $p.Range.Text
-  if ($t -match '^(Certificate|Declaration|Acknowledgement|Contents|List of Tables|List of Figures|List of Abbreviations|Abstract|Chapter \d|Bibliography)$') { $p.PageBreakBefore = -1 }
-  if ($t -match '^Figure \d+\.\d+:') { $prev = $p.Previous(1); if ($prev) { $prev.KeepWithNext = -1; $prev.Range.ParagraphFormat.KeepTogether = -1 } }
+  $tx = Norm $p.Range.Text
+  if ($tx -match '^(Certificate|Declaration|Acknowledgement|Contents|List of Tables|List of Figures|List of Abbreviations|Abstract|Chapter \d|Bibliography)$') { $p.PageBreakBefore = -1 }
+  if ($tx -match '^Figure \d+\.\d+:') { $prev = $p.Previous(1); if ($prev) { $prev.KeepWithNext = -1; $prev.Range.ParagraphFormat.KeepTogether = -1 } }
  }
 
  Snap
@@ -53,7 +53,7 @@ try {
  if ($iC -lt 0 -or $iT -lt 0 -or $iF -lt 0 -or $iA -lt 0 -or $iBody -lt 0) { throw "list headings not found" }
 
  # captions (text after 'Table x.y: ')
- $caps = @(); for ($i=$iBody; $i -lt $script:T.Count; $i++) { $t = $script:T[$i]; if ($t -match '^(Table|Figure) (\d+\.\d+): (.*)$') { $caps += ,@($matches[1], $matches[2], $matches[3], $i) } }
+ $caps = @(); for ($i=$iBody; $i -lt $script:T.Count; $i++) { $tx = $script:T[$i]; if ($tx -match '^(Table|Figure) (\d+\.\d+): (.*)$') { $caps += ,@($matches[1], $matches[2], $matches[3], $i) } }
 
  # replace the three list blocks (bottom-up so indices stay valid); placeholder text first, numbers filled later
  function Rebuild([int]$hIdx, [int]$nextIdx, [string[]]$lines) {
@@ -76,12 +76,12 @@ try {
  $entries = @()
  foreach ($blk in @(@($iC,$iT,'toc'),@($iT,$iF,'lot'),@($iF,$iA,'lof'))) {
   for ($i=$blk[0]+1; $i -lt $blk[1]; $i++) {
-   $p = Para $i; $t = $p.Range.Text -replace '[\r\a]',''
-   if (-not $t.Trim()) { continue }
+   $p = Para $i; $tx = $p.Range.Text -replace '[\r\a]',''
+   if (-not $tx.Trim()) { continue }
    $p.Range.Font.Name = 'Calibri'; $p.Range.Font.Size = 11; $p.Range.Font.Bold = 0
    $p.PageBreakBefore = 0; $p.KeepWithNext = 0; $p.SpaceBefore = 0; $p.SpaceAfter = 3; $p.LineSpacingRule = 0
    $p.TabStops.ClearAll()
-   $parts = $t -split "`t"
+   $parts = $tx -split "`t"
    $lvl = if ($blk[2] -ne 'toc') { 9 } elseif ($parts.Count -eq 2) { 0 } else { ($parts[0].Split('.')).Count }
    switch ($lvl) {
     0 { $p.LeftIndent = 0; $p.FirstLineIndent = 0; $p.Range.Font.Bold = -1; $p.SpaceBefore = 4; $p.TabStops.Add($textW, 2, 0) | Out-Null }
